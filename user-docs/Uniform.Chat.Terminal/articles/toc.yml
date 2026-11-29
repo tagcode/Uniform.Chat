@@ -10,6 +10,8 @@
   uid: Uniform.Chat.Terminal.Joining.Article
 - name: Files and images
   uid: Uniform.Chat.Terminal.Files.Article
+- name: Voice calls
+  uid: Uniform.Chat.Terminal.Calls.Article
 - name: Encryption and devices
   uid: Uniform.Chat.Terminal.Encryption.Article
 - name: Room administration

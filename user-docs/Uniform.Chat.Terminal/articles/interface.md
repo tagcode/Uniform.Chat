@@ -18,22 +18,23 @@ uid: Uniform.Chat.Terminal.Interface.Article
  F1 Help │ Ctrl+N Rooms │ Ctrl+O Join │ Ctrl+Q Quit │ Connected as @you:matrix.org   bob typing…
 ```
 
-- **Menu bar** (F10 or the mouse) has everything the client can do: File, Room, View and Help. Help → About shows the client's version.
-- **Rooms** lists invites (`+`), favourites, other rooms and low-priority rooms. Direct chats are marked `@`. The number is the Alt key for the room; unread counts are in brackets, and rooms that mention you are yellow.
-- **Message log** shows the selected room, with its name and topic in the frame. Long lines wrap under the text, own messages are cyan, and messages still being sent say `[sending…]`. A day change is marked with a line.
-- **Members** lists who is in the room, admins (`@`) and moderators (`%`) first, as in irssi; invited users are marked `+`. F2 hides it.
-- **Input line** sends what you type to the room. Lines starting with `/` are commands.
-- **Status bar** shows key hints, the connection state and who is typing. Others see when you are typing too.
+- **Menu bar**, F10 or the mouse, has everything the client can do. *Help → About* shows its version.
+- **Rooms** lists invites (`+`), favourites, other rooms and low-priority rooms; direct chats are marked `@`. The number is the room's Alt key, unread counts are in brackets, and rooms that mention you are yellow.
+- **Message log** shows the selected room, with its name and topic in the frame. Long lines wrap under the text, your own messages are cyan, and a line marks each new day.
+- **Members** lists admins (`@`) and moderators (`%`) first, as irssi does; invited users are marked `+`. F2 hides it.
+- **Input line** sends what you type to the room; lines starting with `/` are [commands](xref:Uniform.Chat.Terminal.Commands.Article).
+- **Status bar** shows key hints, the connection, calls, and who is typing. Others see when you type too.
 
-Messages you write are stored first and sent in order, so they survive a lost connection or a restart. If the server refuses one, for example because you left the room, it is shown in red with the reason.
+**Messages** you write are stored first and sent in order, as `[sending…]`, so they survive a lost connection or a restart. One the server refuses, such as after you left the room, turns red with the reason.
 
 ## Menus
 
 | Menu | Items |
 |---|---|
-| File | Encryption, Verify this device, Devices, Settings, Log out, Quit |
-| Room | Join, Room directory, New room, New public room, Direct message, Send file, Invite, Set topic, Set name, Set avatar, Add alias, Directory listing, Power level, Kick, Ban, Unban, Enable encryption, Leave |
+| File | Encryption, Verify this device, Devices, Settings, Log out, Delete account, Quit |
+| Room | Join, Room directory, New room, New public room, Direct message, Send file, Call, Hang up, Invite, Set topic, Set name, Set avatar, Add alias, Directory listing, Power level, Kick, Ban, Unban, Enable encryption, Leave |
 | View | Older messages, Members, Select message, Logs, Audio test, Next room, Previous room |
+| Server | Accounts, Registration tokens, Reports, Rooms, Server notice, Who is |
 | Help | Commands and keys, About |
 
 ## Keys

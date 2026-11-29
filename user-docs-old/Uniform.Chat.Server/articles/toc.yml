@@ -1,0 +1,24 @@
+- name: Installing
+  uid: Uniform.Chat.Server.Install.Article
+- name: Run with the dashboard
+  uid: Uniform.Chat.Server.Dashboard.Article
+- name: Run without the dashboard
+  uid: Uniform.Chat.Server.Service.Article
+- name: Settings
+  uid: Uniform.Chat.Server.Settings.Article
+- name: User Management
+  uid: Uniform.Chat.Server.UserManagement.Article
+- name: Remote administration
+  uid: Uniform.Chat.Server.RemoteAdmin.Article
+- name: Calls through firewalls
+  uid: Uniform.Chat.Server.Turn.Article
+- name: Video calls in Element X
+  uid: Uniform.Chat.Server.MatrixRtc.Article
+- name: Connecting clients
+  uid: Uniform.Chat.Server.Clients.Article
+- name: Files
+  uid: Uniform.Chat.Server.Files.Article
+- name: Updating
+  uid: Uniform.Chat.Server.Updating.Article
+- name: Troubleshooting
+  uid: Uniform.Chat.Server.Troubleshooting.Article

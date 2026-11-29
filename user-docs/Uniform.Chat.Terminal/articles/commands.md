@@ -4,6 +4,8 @@ uid: Uniform.Chat.Terminal.Commands.Article
 ---
 # Commands
 
+**Slash commands** are the same in every language.
+
 | Command | Action |
 |---|---|
 | `/me text` | Action, shown as `* you text` |
@@ -30,12 +32,12 @@ uid: Uniform.Chat.Terminal.Commands.Article
 | `/devices` | Manage your sessions |
 | `/settings` | View and change options |
 | `/logs` | Read this and earlier session logs |
-| `/call` | Voice call the other member of this direct chat; a ringback tone plays until they answer and the call connects |
+| `/call` | Voice call the other member of this direct chat; see [Voice calls](xref:Uniform.Chat.Terminal.Calls.Article) |
 | `/answer` | Answer the ringing call |
 | `/reject` | Decline the ringing call |
 | `/hangup` | End the call, or cancel one that rings |
 | `/mute` | Mute or unmute your microphone in the call |
-| `/audiotest` | Hear yourself a second later, through the Opus codec of calls, to test the microphone and speaker; close the dialog to stop |
+| `/audiotest` | Hear yourself a second later, to test the microphone and speaker |
 | `/encryption` | Show encryption, recovery and backup state |
 | `/recover` | Unlock older messages with the recovery key |
 | `/verify [@user:server]` | Verify this device with your other devices, or a user, with emoji |

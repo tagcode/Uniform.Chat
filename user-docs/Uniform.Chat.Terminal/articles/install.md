@@ -4,11 +4,11 @@ uid: Uniform.Chat.Terminal.Install.Article
 ---
 # Installing
 
-The client runs on Linux and Windows, on x64 and arm64 processors. It brings everything it needs; no .NET or other runtime has to be installed.
+**Linux** and **Windows**, on x64 or arm64. The client brings its own runtime.
 
-## Apt install
+## Debian and Ubuntu
 
-On Debian and Ubuntu, x64 and arm64, install from the apt repository of Uniform Chat, which is kept in its releases on GitHub. Add the repository once, with the key its packages are signed with:
+The [releases](https://github.com/tagcode/Uniform.Chat/releases) are also an apt repository. Add it once, with its signing key:
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -17,18 +17,18 @@ echo "deb [signed-by=/etc/apt/keyrings/uniform-chat.gpg] https://github.com/tagc
 sudo apt update
 ```
 
-Then install the client:
+Then install the client; the command is `uniform-chat-terminal`.
 
 ```bash
 sudo apt install uniform-chat-terminal
 ```
 
-Start it with the command `uniform-chat-terminal`. `sudo apt upgrade` updates it with the rest of the system. `sudo apt remove uniform-chat-terminal` removes it, but not your account and messages in `~/.local/share/uniform-chat-terminal`.
+`sudo apt upgrade` keeps it up to date. `sudo apt remove uniform-chat-terminal` leaves your messages and keys in `~/.local/share/uniform-chat-terminal`.
 
-## From the release archives
+## Release archives
 
-Download `uniform-chat-terminal-<version>-linux-x64.tar.gz` (or `linux-arm64`, or `win-x64.zip` and `win-arm64.zip` for Windows) from the [releases](https://github.com/tagcode/Uniform.Chat/releases) and unpack it anywhere. The program is `Uniform.Chat`, or `Uniform.Chat.exe` on Windows. The `docs` folder in it has this guide; open `docs/index.html` in a browser.
+**`uniform-chat-terminal-<version>-linux-x64.tar.gz`**, or `linux-arm64`, `win-x64.zip` or `win-arm64.zip`, from the [releases](https://github.com/tagcode/Uniform.Chat/releases), unpacks anywhere. The program is `Uniform.Chat`, or `Uniform.Chat.exe`; `docs/index.html` is this guide.
 
 ## From source
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download) and run `dotnet build` in the repository root; then use `dotnet run --project src/Uniform.Chat.Terminal --` in place of the program in this guide.
+With the [.NET 10 SDK](https://dotnet.microsoft.com/download), `dotnet run --project src/Uniform.Chat.Terminal --` in the repository root stands for the program in this guide.

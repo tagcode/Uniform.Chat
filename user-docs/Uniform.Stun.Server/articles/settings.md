@@ -4,7 +4,7 @@ uid: Uniform.Stun.Server.Settings.Article
 ---
 # Settings
 
-All settings are in section `Turn`. ↻ marks that a change takes effect after a restart; all of them do, as the server binds its ports at start.
+**`Turn`** is the section of all settings. ↻ marks that a change takes effect after a restart; all of them do, as the server binds its ports at start.
 
 | Option | Default | Meaning |
 |---|---|---|

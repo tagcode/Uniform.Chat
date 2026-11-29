@@ -4,17 +4,19 @@ uid: Uniform.Chat.Server.Settings.Article
 ---
 # Settings
 
-Settings come from these places; later ones override earlier ones:
+**Settings** come from these places, later ones overriding earlier ones:
 
 1. `appsettings.json` next to the program
-2. `~/.config/uniform-chat-server/settings.json`, written by the settings window
+2. `~/.config/uniform-chat-server/settings.json`, or `/etc/uniform-chat-server/settings.json` for a system service, written by the settings window
 3. Environment variables, with `__` between parts: `Server__Registration=Open`
 4. The command line: `--Server:Registration=Open`
 5. Changes applied in the settings window, until the server stops
 
+↻ marks options that take effect after a restart.
+
 | Option | Default | Meaning |
 |---|---|---|
-| `Urls` | `http://localhost:8008` | Addresses to listen on, separated by `;`. ↻ |
+| `Urls` | `http://localhost:8008` | Addresses to listen on, separated by `;`; `https://` ones need `Tls:*`, see [HTTPS without a proxy](xref:Uniform.Chat.Server.Internet.Article#https-without-a-proxy). ↻ |
 | `Server:ServerName` | `localhost` | The name in user IDs and room aliases, such as `example.org` in `@alice:example.org`. Choose it before creating accounts: changing it later leaves every existing account and room behind. ↻ |
 | `Server:PublicBaseUrl` | not set | The address clients should use, such as `https://matrix.example.org`. When set, the server announces it at `/.well-known/matrix/client`. |
 | `Server:Registration` | `Disabled` | Who can create accounts: `Disabled`, `Open` (anyone), or `Token` (anyone with a registration token). |
@@ -92,14 +94,3 @@ Settings come from these places; later ones override earlier ones:
 | `Host:AdminSocket` | none | A local socket for `uniform-chat-server manage --socket=PATH`, e.g. `/run/uniform-chat-server/admin.sock`, which the service uses. Whoever may open it manages the server as an admin, without an account; the server lets only its own user and group open it. ↻ |
 | `Logging:LogLevel:Default` | `Information` | Lowest level written to the log: `Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical` or `None`. |
 
-↻ marks options that take effect after a restart.
-
-> [!WARNING]
-> Without `Tls:*` the server speaks plain HTTP. Keep it on `localhost`, or give it a certificate, or put a reverse proxy such as Caddy or nginx in front of it, before letting other computers connect. Listening on all interfaces (`--Urls=http://0.0.0.0:8008`) without HTTPS sends passwords unencrypted.
-
-To serve HTTPS itself, point the server at a certificate, for example [certbot](https://github.com/certbot/certbot)'s files, and use `https://` addresses:
-
-```bash
-./uniform-chat-server --Urls="https://0.0.0.0:8448" \
-  --Tls:CertificatePath=/path/to/fullchain.pem --Tls:KeyPath=/path/to/privkey.pem
-```

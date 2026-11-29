@@ -4,19 +4,21 @@ uid: Uniform.Chat.Terminal.Files.Article
 ---
 # Files and images
 
-## Files
+## Sending
 
-Room → Send file (or `/upload`) opens a file browser; the file is uploaded and sent as an image, video, audio or file message. You can also drag files onto the terminal window, or paste their paths: when the input line holds nothing but paths of existing files, Enter asks whether to send them, and No puts the text back to edit.
+**Room → Send file**, or `/upload`, opens a file browser, and sends the file as an image, video, audio or file message. Files can also be dragged onto the terminal window, or their paths pasted: when the input line holds only paths of existing files, Enter asks whether to send them, and *No* gives the text back to edit.
 
-Attachments show as `[image: cat.png, 120 KB]`. The Save file action asks where to save, starting with a free name in your downloads folder; give a file, or a folder to save into. The folder is `Ui:DownloadDirectory`, or `~/Downloads` when it is unset; with `Ui:AskWhereToSave` off, files are saved there without asking.
+## Saving
+
+**Save file**, in a message's actions, asks where to save, offering a free name in `Ui:DownloadDirectory`, or `~/Downloads`; give a file, or a folder to save into. With `Ui:AskWhereToSave` off, files go there without asking. Attachments show as `[image: cat.png, 120 KB]`.
 
 ## Audio
 
-Audio messages, such as Element's voice messages, and audio files play from the message's actions: select the message (Ctrl+Up, then Enter) and choose Play. The status line shows `Playing voice.ogg  0:12 / 1:03`; the same action on that message is Stop. WAV, MP3, FLAC, Ogg Opus and Ogg Vorbis play here, on the speaker of `Audio:Speaker`; other formats, such as M4A, can be saved.
+**Play**, in the actions of an audio message, such as Element's voice messages, or an audio file, plays it on the speaker of `Audio:Speaker`; while it plays, the action is **Stop**. The status line shows `Playing voice.ogg  0:12 / 1:03`. WAV, MP3, FLAC, Ogg Opus and Ogg Vorbis play; other formats, such as M4A, can be saved.
 
 ## Images
 
-Images in the log get a preview under the message, drawn with shade blocks:
+**Previews** of images show under the message, drawn with shade blocks:
 
 ```text
 20:01 <alice> [image: ring.png, 1 KB]
@@ -28,26 +30,6 @@ Images in the log get a preview under the message, drawn with shade blocks:
       ░▒▓▓█████▓▓▒░
 ```
 
-The preview grows with the window: by default it uses the full width of the message log and up to three quarters of its height, and it is redrawn when you resize the terminal. It is made from an 800×600 thumbnail, so it loads quickly.
+A preview uses the full width of the message log and up to three quarters of its height, and is redrawn when the terminal is resized. It is made from an 800×600 thumbnail, so it loads quickly. The `Ui:ImagePreview…` settings and `Ui:DarkBackground` change its size and style, and `Ui:InlineImages` turns previews off; see [Settings](xref:Uniform.Chat.Terminal.Settings.Article).
 
-The View image action opens the full image: terminals that support the Kitty or Sixel graphics protocols (kitty, WezTerm, foot, Konsole, recent xterm) show real pixels; others show colored blocks. PNG, JPEG, GIF, BMP and TGA are supported; other formats such as WebP show `[no preview]` and can still be saved.
-
-Previews are set in `appsettings.json`:
-
-```json
-"Ui": {
-  "InlineImages": true,
-  "ImagePreviewColumns": 0,
-  "ImagePreviewRows": 0,
-  "ImagePreviewStyle": "Blocks",
-  "DarkBackground": true
-}
-```
-
-| Setting | Meaning |
-|---|---|
-| `StartRoom` | Room ID or alias to open at start; the first room when unset |
-| `InlineImages` | `false` turns previews off |
-| `ImagePreviewColumns`, `ImagePreviewRows` | Largest preview in cells; `0` follows the window |
-| `ImagePreviewStyle` | `Blocks` (` ░▒▓█`, dithered), `Ascii` (70 characters from ` .` to `@$`) or `Braille` (2×4 dots per cell, the most detail) |
-| `DarkBackground` | `false` on a light terminal, so dark parts of the image are drawn |
+**View image**, in a message's actions, shows the full image: in real pixels on terminals with the Kitty or Sixel graphics protocol, such as kitty, WezTerm, foot, Konsole and recent xterm, and in coloured blocks elsewhere. PNG, JPEG, GIF, BMP and TGA show; other formats, such as WebP, show `[no preview]` and can still be saved.

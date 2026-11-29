@@ -4,11 +4,11 @@ uid: Uniform.MatrixRtc.Server.Homeservers.Article
 ---
 # Homeservers
 
-Apps find the service through their homeserver, which announces it as a MatrixRTC focus. Announce the address the reverse proxy serves, such as `https://example.org/livekit/jwt`.
+**Apps** find the service through their homeserver, which announces it as a MatrixRTC focus: the address the reverse proxy serves, such as `https://example.org/livekit/jwt`.
 
 ## Synapse
 
-Apps read the focus from `/.well-known/matrix/client` of your domain, which your web server usually serves for Synapse. Add the focus there:
+**`/.well-known/matrix/client`** of your domain, which your web server usually serves for Synapse, names the focus:
 
 ```json
 {
@@ -21,7 +21,7 @@ Apps read the focus from `/.well-known/matrix/client` of your domain, which your
 
 ## Uniform Chat Server
 
-Uniform Chat Server has this service built in, see its guide. To use a separate one instead, set `Calls:MatrixRtcServiceUrl`:
+**`Calls:MatrixRtcServiceUrl`** points Uniform Chat Server at a separate service, in place of its built-in one:
 
 ```json
 {
@@ -33,12 +33,12 @@ Uniform Chat Server has this service built in, see its guide. To use a separate 
 
 ## Users of other homeservers
 
-`MatrixRtc:FullAccessHomeservers` lists the homeservers whose users start calls. Users of other homeservers can join a call that one of them started, but only to watch and listen. List their servers as well to let them speak, or `*` for everyone.
+**`MatrixRtc:FullAccessHomeservers`** lists the homeservers whose users start calls. Users of other homeservers can join a call one of them started, but only to watch and listen, unless their servers are listed too, or `*`.
 
-This service doesn't know who is in which room, so it gives a token to any verified user who asks for a room's call, as lk-jwt-service does. In encrypted rooms an outsider only receives encrypted media, as the apps send the call's keys to its members only. The service built into Uniform Chat Server also checks that the user is joined to the room.
+This service doesn't know who is in which room, so it gives a token to any verified user who asks for a room's call, as lk-jwt-service does. In encrypted rooms an outsider receives only encrypted media, as the apps send the call's keys to its members only. The service built into Uniform Chat Server also checks that the user is joined to the room.
 
 ## Leaving calls
 
-When a call app disappears without hanging up, for example when its phone loses the network, its homeserver ends the app's call membership after a delay. Apps such as Element X hand that delayed leave to this service. The service then ends the membership as soon as the SFU no longer sees the app, and the apps renew it far less often, which saves their battery.
+**A call app** that disappears without hanging up, such as when its phone loses the network, has its call membership ended by its homeserver after a delay. Apps such as Element X hand that delayed leave to this service, which ends the membership as soon as the SFU no longer sees the app; the apps then renew it far less often, saving battery.
 
-For this the service calls the homeserver of each member who handed over their leave, at `https://` and the address the homeserver's `/.well-known/matrix/client` names. Let it reach your homeservers on port 443.
+For this the service calls the homeserver of each such member, at the `https://` address its `/.well-known/matrix/client` names, so let it reach your homeservers on port 443.

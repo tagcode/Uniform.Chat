@@ -4,19 +4,19 @@
   uid: Uniform.Chat.Server.Dashboard.Article
 - name: Run without the dashboard
   uid: Uniform.Chat.Server.Service.Article
+- name: Accounts
+  uid: Uniform.Chat.Server.UserManagement.Article
+- name: Serving on the internet
+  uid: Uniform.Chat.Server.Internet.Article
 - name: Settings
   uid: Uniform.Chat.Server.Settings.Article
-- name: User Management
-  uid: Uniform.Chat.Server.UserManagement.Article
 - name: Remote administration
   uid: Uniform.Chat.Server.RemoteAdmin.Article
 - name: Calls through firewalls
   uid: Uniform.Chat.Server.Turn.Article
 - name: Video calls in Element X
   uid: Uniform.Chat.Server.MatrixRtc.Article
-- name: Connecting clients
-  uid: Uniform.Chat.Server.Clients.Article
-- name: Files
+- name: Files and backups
   uid: Uniform.Chat.Server.Files.Article
 - name: Updating
   uid: Uniform.Chat.Server.Updating.Article

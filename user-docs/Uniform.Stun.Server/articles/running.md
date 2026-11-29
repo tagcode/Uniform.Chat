@@ -6,7 +6,7 @@ uid: Uniform.Stun.Server.Running.Article
 
 ## Ports
 
-The server must be reachable from the internet on these ports. Behind a home router, forward them to the server's computer:
+**These ports** must be reachable from the internet; behind a home router, forward them to the server's computer:
 
 | Port | Protocol | Use |
 |---|---|---|
@@ -16,7 +16,7 @@ The server must be reachable from the internet on these ports. Behind a home rou
 
 ## Install
 
-Unpack the release anywhere. On Debian and Ubuntu, the releases are also an apt repository, for x64 and arm64: add it once, with its signing key, then install the server, which `sudo apt upgrade` keeps up to date. The command is then `uniform-stun-server` in place of `./uniform-stun-server` below.
+**The release** unpacks anywhere. On Debian and Ubuntu, x64 and arm64, the releases are also an apt repository; add it once, with its signing key, then install the server:
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -29,37 +29,37 @@ sudo apt update
 sudo apt install uniform-stun-server
 ```
 
+`sudo apt upgrade` keeps it up to date, and the command is `uniform-stun-server` in place of `./uniform-stun-server` below.
+
 ## First start
 
-Give the server its public address and a shared secret. Put the secret in the settings file or an environment variable, not on the command line, where other users of the computer can see it:
+**The public address** and a shared secret are needed. Keep the secret in the settings file or an environment variable, not on the command line, where other users of the computer see it:
 
 ```bash
 export Turn__SharedSecrets='a-long-random-secret'
 ./uniform-stun-server --Turn:ExternalAddress=203.0.113.5 --Turn:Realm=example.org
 ```
 
-`Turn:ExternalAddress` is the public address peers send relayed calls to: the router's public address when the server is behind NAT. When it changes now and then, e.g. on a home connection, give a dynamic DNS name instead, which is resolved again every minute, or `stun:host:port` of a STUN server, which is asked every minute. Relays made after a change get the new address.
+`Turn:ExternalAddress` is where peers send relayed calls: the router's public address when the server is behind NAT. An address that changes now and then, as on a home connection, is better given as a dynamic DNS name, resolved again every minute, or as `stun:host:port` of a STUN server, asked every minute. Relays made after a change get the new address.
 
-The log tells where it listens:
+The log tells where it listens. When a setting cannot work, such as without credentials or an external address, the server prints why and stops.
 
 ```text
 TURN server listening on udp 0.0.0.0:3478, tcp 0.0.0.0:3478, relaying from 203.0.113.5 ports 49152-65535
 ```
 
-When a setting cannot work, the server prints why and stops, e.g. without credentials or without an external address.
-
-Settings come from, later ones overriding earlier ones:
+Settings come from these places, later ones overriding earlier ones:
 
 1. `appsettings.json` next to the program
 2. `~/.config/uniform-stun-server/settings.json`
 3. Environment variables, with `__` between parts: `Turn__Port=3478`
 4. The command line: `--Turn:Port=3478`
 
-Its log files are in `~/.local/share/uniform-stun-server/logs`, one per start.
+Log files, one per start, are in `~/.local/share/uniform-stun-server/logs`.
 
 ## As a system service
 
-Unpack it in `/opt/uniform-stun-server`, create a user for it, and write the settings, with the secret, to `/etc/uniform-stun-server/settings.json`:
+**`/opt/uniform-stun-server`** takes the program, a user of its own runs it, and `/etc/uniform-stun-server/settings.json` holds the settings, with the secret:
 
 ```bash
 sudo useradd --system --home-dir /var/lib/uniform-stun-server --shell /usr/sbin/nologin uniform-stun-server
@@ -112,4 +112,4 @@ sudo systemctl enable --now uniform-stun-server
 journalctl -u uniform-stun-server -f
 ```
 
-For TURN over TLS on port 443, which is below 1024, add `AmbientCapabilities=CAP_NET_BIND_SERVICE` to the `[Service]` section, and make the certificate readable by the user.
+TURN over TLS on port 443, below 1024, needs `AmbientCapabilities=CAP_NET_BIND_SERVICE` in the `[Service]` section, and the certificate readable by the user.

@@ -1,37 +1,23 @@
 ---
-title: User Management
+title: Accounts
 uid: Uniform.Chat.Server.UserManagement.Article
 ---
-# User Management
+# Accounts
 
-The server starts with registration disabled, so nobody can create an account by themselves. The simplest way to add people is the dashboard: Server → Users → New (see [Users window](xref:Uniform.Chat.Server.Dashboard.Article#users-window)).
+## Registration
 
-To let people register in their own account:
+**Registration** is disabled at first, so nobody can create an account by themselves; the dashboard's [Users window](xref:Uniform.Chat.Server.Dashboard.Article#users-window) creates accounts anyway. To let people register, start the server with registration open, or with tokens, or change `Server:Registration` in the settings window:
 
-1. Start the server with registration open, or with tokens:
+```bash
+./uniform-chat-server --Server:Registration=Open
+./uniform-chat-server --Server:Registration=Token --Server:RegistrationTokens=let-me-in
+```
 
-   ```bash
-   ./uniform-chat-server --Server:Registration=Open
-   ./uniform-chat-server --Server:Registration=Token --Server:RegistrationTokens=let-me-in
-   ```
+People then choose *Create account* in a client that takes a homeserver address, such as the Uniform Chat apps or Element, and give the token with `Token`. Close registration again when they are done.
 
-   Or change `Server:Registration` in the settings window and Apply, as above.
-2. Register in a client that lets you type the homeserver address, such as the Uniform Chat apps or Element Desktop: choose "Create account", give the homeserver `http://localhost:8008`, and with `Token` the token.
-3. Close registration again when you are done.
+`Server:TermsUrl` and `Server:PrivacyPolicyUrl` name terms of service and a privacy policy that new users must accept; registering shows their links. Raise `Server:PoliciesVersion` when the documents change.
 
-To have new users accept your terms of service or privacy policy, set `Server:TermsUrl` and `Server:PrivacyPolicyUrl` to the addresses of the documents. Registering then shows them with their links, and the account is created only after the user accepts them. When you change the documents, raise `Server:PoliciesVersion`.
-
-## Deleting accounts
-
-Users can delete their own account from their client, confirming with their password; in the Uniform Chat apps, see their guides. The account is deactivated: the user leaves every room, their display name and avatar are cleared, every device is logged out, and the password no longer works. The user ID stays taken, so nobody can register it again and pose as them. Messages they sent stay in the rooms.
-
-The admin can deactivate and reactivate accounts in the dashboard's Users window.
-
-## From a client
-
-Accounts with server admin rights can also manage accounts, registration tokens, reports and rooms from a client, e.g. the Server menu of the Uniform Chat terminal client. They can suspend or lock accounts, and send server notices. See [Remote administration](xref:Uniform.Chat.Server.RemoteAdmin.Article).
-
-Registration also works from the command line:
+Registration works without a client too:
 
 ```bash
 curl -X POST http://localhost:8008/_matrix/client/v3/register \
@@ -39,14 +25,20 @@ curl -X POST http://localhost:8008/_matrix/client/v3/register \
   -d '{"username":"alice","password":"choose-a-password","auth":{"type":"m.login.dummy"}}'
 ```
 
-For `Token` registration, use `"auth":{"type":"m.login.registration_token","token":"let-me-in"}`.
+With `Token`, the `auth` is `{"type":"m.login.registration_token","token":"let-me-in"}`. The new user is `@alice:` and the server name, and their display name starts out as their user name.
 
-The new user is `@alice:localhost`, or `@alice:` followed by the configured server name. Their display name starts out as their user name.
+## Connecting clients
 
-## Configure from dashboard
-
-When the server runs as a [system service](xref:Uniform.Chat.Server.Service.Article) from the apt package, open the dashboard on the running service in a terminal; the service keeps serving meanwhile:
+**Clients** log in with the full user ID, such as `@alice:localhost`, and the homeserver address `http://localhost:8008`. In Element, edit the homeserver on the sign-in page; the terminal client takes `--Matrix:Homeserver`:
 
 ```bash
-sudo uniform-chat-server manage
+./Uniform.Chat --Matrix:UserId=@alice:localhost --Matrix:Homeserver=http://localhost:8008
 ```
+
+Without an address, clients find the server from the user ID, at `https://<server name>/.well-known/matrix/client`. That needs a real server name, HTTPS and `Server:PublicBaseUrl`; see [Serving on the internet](xref:Uniform.Chat.Server.Internet.Article).
+
+## Deleting accounts
+
+**Users** delete their own account in their client, with their password. The account is deactivated: the user leaves every room, their display name and avatar are cleared, every device is logged out, and the password stops working. The user ID stays taken, so nobody can register it and pose as them. Their messages stay in the rooms.
+
+The dashboard's Users window deactivates and reactivates accounts too.

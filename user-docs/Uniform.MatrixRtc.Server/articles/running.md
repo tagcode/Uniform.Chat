@@ -4,11 +4,11 @@ uid: Uniform.MatrixRtc.Server.Running.Article
 ---
 # Running
 
-The service needs a LiveKit server with an API key, see [LiveKit's self-hosting guide](https://docs.livekit.io/home/self-hosting/local/). Turn off LiveKit's `room: auto_create`, so that only users of full-access homeservers can start calls; the service creates their rooms.
+**A LiveKit server** with an API key is needed; see [LiveKit's self-hosting guide](https://docs.livekit.io/home/self-hosting/local/). Turn off its `room: auto_create`, so that only users of full-access homeservers can start calls; the service creates their rooms.
 
 ## Install
 
-Unpack the release anywhere. On Debian and Ubuntu, the releases are also an apt repository, for x64 and arm64: add it once, with its signing key, then install the service, which `sudo apt upgrade` keeps up to date. The command is then `uniform-matrixrtc-server` in place of `./uniform-matrixrtc-server` below.
+**The release** unpacks anywhere. On Debian and Ubuntu, x64 and arm64, the releases are also an apt repository; add it once, with its signing key, then install the service:
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -21,18 +21,20 @@ sudo apt update
 sudo apt install uniform-matrixrtc-server
 ```
 
+`sudo apt upgrade` keeps it up to date, and the command is `uniform-matrixrtc-server` in place of `./uniform-matrixrtc-server` below.
+
 ## First start
 
-Give the service LiveKit's address, its API key and secret, and your homeserver. Put the secret in the settings file or an environment variable, not on the command line, where other users of the computer can see it:
+**LiveKit's address**, its API key and secret, and your homeserver are needed. Keep the secret in the settings file or an environment variable, not on the command line, where other users of the computer see it:
 
 ```bash
 export MatrixRtc__ApiSecret='a-long-random-secret-of-at-least-32-characters'
 ./uniform-matrixrtc-server --MatrixRtc:Url=wss://livekit.example.org --MatrixRtc:ApiKey=homeserver --MatrixRtc:FullAccessHomeservers=example.org
 ```
 
-It listens on port 8080. When a setting is missing, the service prints which one and stops.
+It listens on port 8080. When a setting is missing, it prints which one and stops.
 
-Apps reach it over HTTPS, so put a reverse proxy with a certificate in front of it. The usual path is `/livekit/jwt` of the homeserver's domain. With Caddy, for example:
+Apps reach it over HTTPS, so put a reverse proxy with a certificate in front, usually at `/livekit/jwt` of the homeserver's domain. With Caddy:
 
 ```text
 example.org {
@@ -44,19 +46,19 @@ example.org {
 
 `https://example.org/livekit/jwt/healthz` then answers with status 200.
 
-Settings come from, later ones overriding earlier ones:
+Settings come from these places, later ones overriding earlier ones:
 
 1. `appsettings.json` next to the program
 2. `~/.config/uniform-matrixrtc-server/settings.json`
-3. The service's environment variables, such as `MATRIXRTC_SECRET`
+3. lk-jwt-service's environment variables, renamed, such as `MATRIXRTC_SECRET`
 4. Environment variables, with `__` between parts: `MatrixRtc__ApiSecret`
 5. The command line: `--MatrixRtc:Url=wss://livekit.example.org`
 
-Its log files are in `~/.local/share/uniform-matrixrtc-server/logs`, one per start.
+Log files, one per start, are in `~/.local/share/uniform-matrixrtc-server/logs`.
 
 ## As a system service
 
-Unpack it in `/opt/uniform-matrixrtc-server`, create a user for it, and write the settings, with the secret, to `/etc/uniform-matrixrtc-server/settings.json`:
+**`/opt/uniform-matrixrtc-server`** takes the program, a user of its own runs it, and `/etc/uniform-matrixrtc-server/settings.json` holds the settings, with the secret:
 
 ```bash
 sudo useradd --system --home-dir /var/lib/uniform-matrixrtc-server --shell /usr/sbin/nologin uniform-matrixrtc-server

@@ -4,11 +4,11 @@ uid: Uniform.Chat.Desktop.Install.Article
 ---
 # Installing
 
-The app runs on Windows 10 or later and on Linux, on x64 and arm64 processors. It brings everything it needs; no .NET or other runtime has to be installed.
+**Windows** 10 or later and **Linux**, on x64 or arm64. The app brings its own runtime.
 
-## Apt install
+## Debian and Ubuntu
 
-On Debian and Ubuntu, x64 and arm64, install from the apt repository of Uniform Chat, which is kept in its releases on GitHub. Add the repository once, with the key its packages are signed with:
+The [releases](https://github.com/tagcode/Uniform.Chat/releases) are also an apt repository. Add it once, with its signing key:
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
@@ -17,21 +17,21 @@ echo "deb [signed-by=/etc/apt/keyrings/uniform-chat.gpg] https://github.com/tagc
 sudo apt update
 ```
 
-Then install the app, which also adds it to the application menu:
+Then install the app. It appears in the application menu; the command is `uniform-chat`.
 
 ```bash
 sudo apt install uniform-chat
 ```
 
-Start it from the menu, or with the command `uniform-chat`. `sudo apt upgrade` updates it with the rest of the system. `sudo apt remove uniform-chat` removes it, but not your account and messages in `~/.local/share/uniform-chat-desktop`.
+`sudo apt upgrade` keeps it up to date. `sudo apt remove uniform-chat` leaves your [data](#where-things-are-kept) in place.
 
 ## Windows
 
-Download `uniform-chat-desktop-<version>-win-x64.zip` (or `win-arm64`) from the [releases](https://github.com/tagcode/Uniform.Chat/releases) and unpack it anywhere; the `docs` folder in it has this guide (open `docs/index.html`). Then run `Uniform.Chat.exe`. Windows may warn that the app is from an unknown publisher, because it is not signed yet; choose *More info → Run anyway*.
+Unpack `uniform-chat-desktop-<version>-win-x64.zip`, or `win-arm64`, from the [releases](https://github.com/tagcode/Uniform.Chat/releases), and run `Uniform.Chat.exe`. The app is not signed yet, so Windows may warn of an unknown publisher: choose *More info → Run anyway*.
 
 ## Other Linux systems
 
-Download `uniform-chat-desktop-<version>-linux-x64.tar.gz` (or `linux-arm64`) from the [releases](https://github.com/tagcode/Uniform.Chat/releases), unpack it and run the app:
+Unpack `uniform-chat-desktop-<version>-linux-x64.tar.gz`, or `linux-arm64`, from the [releases](https://github.com/tagcode/Uniform.Chat/releases), and run the app:
 
 ```bash
 tar -xzf uniform-chat-desktop-*-linux-x64.tar.gz
@@ -39,9 +39,9 @@ cd uniform-chat-desktop-*-linux-x64
 ./Uniform.Chat
 ```
 
-You can also start it by double-clicking `Uniform.Chat` in the file manager.
+`./install-desktop-entry.sh` adds it to the application menu; run it again after moving the folder, and with `--uninstall` to remove the entry.
 
-To add it to the application menu, run `./install-desktop-entry.sh` in the same folder. Run it again if you move the folder, and `./install-desktop-entry.sh --uninstall` removes the entry.
+Both archives have this guide in `docs/index.html`.
 
 ## From source
 
@@ -50,3 +50,12 @@ With the [.NET 10 SDK](https://dotnet.microsoft.com/download), from the reposito
 ```bash
 dotnet run --project src/Uniform.Chat.Desktop
 ```
+
+## Where things are kept
+
+| What | Where |
+|---|---|
+| Messages, keys and files | `~/.local/share/uniform-chat-desktop/` |
+| Account and settings | `~/.config/uniform-chat-desktop/settings.json` |
+
+On Windows, `~` is your user folder, such as `C:\Users\alice`.

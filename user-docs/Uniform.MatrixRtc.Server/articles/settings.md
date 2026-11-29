@@ -4,7 +4,7 @@ uid: Uniform.MatrixRtc.Server.Settings.Article
 ---
 # Settings
 
-The service's settings are in section `MatrixRtc`. Changes take effect at the next request, without a restart. Environment variables set the same settings, shown in the last column. They are lk-jwt-service's with `MATRIXRTC_` in place of `LIVEKIT_`: when you move from lk-jwt-service, rename them.
+**`MatrixRtc`** is the section of the settings. Changes take effect at the next request, without a restart. The environment variables in the last column are lk-jwt-service's, with `MATRIXRTC_` in place of `LIVEKIT_`; rename them when moving from lk-jwt-service.
 
 | Option | Default | Meaning |
 |---|---|---|
