@@ -1,15 +1,22 @@
 # Uniform.Chat
 
-A pure .NET implementation of the [Matrix](https://spec.matrix.org/latest/) chat protocol.
-
-There are chat clients for the terminal, the desktop (Windows and Linux) and Android, and a matrix server. They are built from class libraries that can be used independently.
+**Uniform.Chat** is a pure .NET implementation of the [Matrix](https://spec.matrix.org/latest/) chat protocol: chat apps for Android, Windows, Linux and the terminal, a homeserver, servers for calls, and the class libraries they are built from, each usable on its own.
 
 > [!NOTE]
-> This is version 0.1, an early pre-release. Expect changes, and do not rely on it for important conversations yet.
+> This is an early pre-release. Expect changes, and don't rely on it for important conversations yet.
+
+## Desktop and Android app
+
+**`Uniform.Chat.Desktop`** and **`Uniform.Chat.Android`** are one app, built with [Avalonia](https://avaloniaui.net): rooms, messages with replies, reactions and edits, files with image, audio and video players, voice and video calls, notifications, and end-to-end encryption with recovery and emoji verification.
+
+![The desktop app](user-docs/Uniform.Chat.Desktop/images/desktop.png)
+
+- User guides: [Desktop](user-docs/Uniform.Chat.Desktop/index.md), [Android](user-docs/Uniform.Chat.Android/index.md)
+- Developer guide: [Uniform.Chat.Avalonia](docs/Uniform.Chat/Uniform.Chat.Avalonia/index.md)
 
 ## Terminal client
 
-`Uniform.Chat.Terminal` is the terminal chat client: rooms, messages, files and image previews, end-to-end encryption with cross-signing, key backup and emoji verification, settings and logs.
+**`Uniform.Chat.Terminal`** is an irssi-style client: rooms, messages, files with image previews and audio, voice calls, room and server administration, and end-to-end encryption.
 
 <pre>
  File  Room  View  Help
@@ -25,20 +32,12 @@ There are chat clients for the terminal, the desktop (Windows and Linux) and And
  F1 Help │ Ctrl+N Rooms │ Ctrl+O Join │ Ctrl+Q Quit │ Connected as @you:matrix.org   bob typing…
 </pre>
 
-- User guide: [Getting started](user-docs/Uniform.Chat.Terminal/articles/getting-started.md), [Interface](user-docs/Uniform.Chat.Terminal/articles/interface.md), [Settings](user-docs/Uniform.Chat.Terminal/articles/settings.md)
-- Developer guide: [Overview](docs/index.md), [Using the protocol client](docs/Uniform.Chat/Uniform.Matrix.Protocol.Client/index.md)
-
-## Desktop and Android client
-
-`Uniform.Chat.Desktop` and `Uniform.Chat.Android` are the graphical client, built with [Avalonia](https://avaloniaui.net) on the same engine: rooms, formatted messages with replies, reactions and edits, files and image previews, invites and direct chats, and end-to-end encryption with recovery and emoji verification. It is newer than the terminal client and has fewer features.
-
-![The desktop client](user-docs/Uniform.Chat.Desktop/images/desktop.png)
-
-- User guide: [Getting started](user-docs/Uniform.Chat.Desktop/articles/getting-started.md), [Rooms](user-docs/Uniform.Chat.Desktop/articles/rooms.md), [Messages and files](user-docs/Uniform.Chat.Desktop/articles/messages.md)
+- User guide: [Uniform Chat Terminal](user-docs/Uniform.Chat.Terminal/index.md)
+- Developer guide: [Uniform.Chat.Terminal](docs/Uniform.Chat/Uniform.Chat.Terminal/index.md)
 
 ## Server
 
-`Uniform.Chat.Server` is a homeserver with a dashboard in the terminal, or without one as a service: accounts, rooms, sync, profiles, typing and receipts, the room directory, files with thumbnails, and the encryption relay with cross-signing and key backup. Federation with other servers is not there yet.
+**`Uniform.Chat.Server`** is a homeserver, run with a dashboard in the terminal or as a service: accounts, rooms, sync, media with thumbnails, push, the room directory, the end-to-end encryption relay, and built-in TURN and MatrixRTC services for calls. Federation is being built and is off by default.
 
 <pre>
 ┌Matrix server localhost───────────────────────────────────────────────────────────┐
@@ -55,47 +54,45 @@ There are chat clients for the terminal, the desktop (Windows and Linux) and And
 └──────────────────────────────────────────────────────────────────────────────────┘
 </pre>
 
-- User guide: [Installing](user-docs/Uniform.Chat.Server/articles/install.md), [Settings](user-docs/Uniform.Chat.Server/articles/settings.md)
-- Developer guide: [Server](docs/Uniform.Chat/Uniform.Matrix.Server/index.md), [Overview](docs/index.md)
+- User guide: [Uniform Chat Server](user-docs/Uniform.Chat.Server/index.md)
+- Developer guide: [Uniform.Matrix.Server](docs/Uniform.Chat/Uniform.Matrix.Server/index.md)
 
-## STUN and TURN server
+## Call servers
 
-`uniform-stun-server` relays calls between people whose networks block direct connections, with credentials from a homeserver's shared secret. The homeserver has the same server built in: `--Turn:Enabled=true`.
+The homeserver has both built in; these run them beside another homeserver, such as Synapse.
 
-- User guide: [Running](user-docs/Uniform.Stun.Server/articles/running.md), [Calls through firewalls](user-docs/Uniform.Chat.Server/articles/turn.md)
-- Developer guide: [Uniform.Turn](docs/Uniform.Chat/Uniform.Turn/index.md)
-
-## MatrixRTC authorization server
-
-`uniform-matrixrtc-server` gives Element X, Element Call and other MatrixRTC apps tokens of a LiveKit server, after checking their users with their homeservers; it replaces lk-jwt-service. The homeserver has the same service built in: `--MatrixRtc:Enabled=true`.
-
-- User guide: [Running](user-docs/Uniform.MatrixRtc.Server/articles/running.md), [Video calls in Element X](user-docs/Uniform.Chat.Server/articles/matrixrtc.md)
-- Developer guide: [Uniform.MatrixRtc.Authorization](docs/Uniform.Chat/Uniform.MatrixRtc.Authorization/index.md)
+- **`uniform-stun-server`** relays calls between people whose networks block direct connections, with credentials from the homeserver's shared secret. [User guide](user-docs/Uniform.Stun.Server/index.md), [developer guide](docs/Uniform.Chat/Uniform.Turn/index.md).
+- **`uniform-matrixrtc-server`** gives Element X, Element Call and other MatrixRTC apps tokens of a LiveKit server, after checking their users with their homeservers; it replaces lk-jwt-service. [User guide](user-docs/Uniform.MatrixRtc.Server/index.md), [developer guide](docs/Uniform.Chat/Uniform.MatrixRtc.Authorization/index.md).
 
 ## Libraries
 
 | Package | Contents |
 |---|---|
-| `Uniform.Matrix.Protocol.Core` | Spec types shared by clients and servers: identifiers, events, API records, canonical JSON |
-| `Uniform.Matrix.Protocol.Client` | HTTP client of the Client-Server API |
-| `Uniform.Matrix.Protocol.Crypto` | End-to-end encryption in pure .NET: Olm, Megolm (a port of [vodozemac](https://github.com/matrix-org/vodozemac)), cross-signing, secret storage, key backup, SAS |
-| `Uniform.Matrix.Protocol.Server` | Homeserver protocol: room versions, event format, signing, authorization rules |
-| `Uniform.Matrix.Server` | Homeserver engine on ASP.NET Core and SQLite: `AddMatrixServer`, endpoints, services, storage |
-| `Uniform.Matrix.Client` | Client engine with local SQLite storage: sync, outbox, media cache, encryption, room state |
-| `Uniform.Matrix.Hosting` | Settings and logging for .NET host applications |
-| `Uniform.Matrix.Gui.Terminal` | Terminal.Gui settings window, log window and dialogs |
-| `Uniform.Stun.Protocol` | STUN and TURN messages, channel data and time-limited TURN credentials |
-| `Uniform.Stun` | STUN and TURN clients |
-| `Uniform.Turn` | STUN and TURN server: relaying over UDP, TCP and TLS, credentials, quotas, peer filtering |
-| `Uniform.Stun.Hosting` | The TURN server in a .NET host, with settings |
-| `Uniform.MatrixRtc.Protocol` | SFU access tokens, MatrixRTC room names and identities, and the authorization service's messages |
-| `Uniform.MatrixRtc` | Clients of the SFU's room service and of MatrixRTC authorization services |
-| `Uniform.MatrixRtc.Authorization` | MatrixRTC authorization service like lk-jwt-service: OpenID verification over federation, SFU tokens |
-| `Uniform.MatrixRtc.Hosting` | The authorization service in ASP.NET, with settings and the lk-jwt-service endpoints |
+| [`Uniform.Matrix.Protocol.Core`](https://www.nuget.org/packages/Uniform.Matrix.Protocol.Core) | Spec types shared by clients and servers: identifiers, events, API records, canonical JSON |
+| [`Uniform.Matrix.Protocol.Client`](https://www.nuget.org/packages/Uniform.Matrix.Protocol.Client) | HTTP client of the Client-Server API |
+| [`Uniform.Matrix.Protocol.Crypto`](https://www.nuget.org/packages/Uniform.Matrix.Protocol.Crypto) | End-to-end encryption: Olm and Megolm (a port of [vodozemac](https://github.com/matrix-org/vodozemac)), cross-signing, secret storage, key backup, emoji verification |
+| [`Uniform.Matrix.Protocol.Server`](https://www.nuget.org/packages/Uniform.Matrix.Protocol.Server) | Homeserver protocol: room versions, event format, signing, authorization rules |
+| [`Uniform.Matrix.Server`](https://www.nuget.org/packages/Uniform.Matrix.Server) | Homeserver engine on ASP.NET Core and SQLite |
+| [`Uniform.Matrix.Client`](https://www.nuget.org/packages/Uniform.Matrix.Client) | Client engine with local SQLite storage: sync, outbox, media cache, encryption, room state |
+| [`Uniform.Matrix.Calls`](https://www.nuget.org/packages/Uniform.Matrix.Calls) | 1:1 voice and video calls, through an SFU as Element X makes them, or directly |
+| [`Uniform.Matrix.WebRtc`](https://www.nuget.org/packages/Uniform.Matrix.WebRtc) | WebRTC subset for calls: ICE, DTLS-SRTP, RTP, Opus audio and VP8 video |
+| [`Uniform.Matrix.Audio`](https://www.nuget.org/packages/Uniform.Matrix.Audio) | Voice frames and Opus for calls; playing WAV, MP3, FLAC, Ogg Opus and Ogg Vorbis |
+| [`Uniform.Matrix.Video`](https://www.nuget.org/packages/Uniform.Matrix.Video) | VP8 decoder and encoder, and a WebM reader |
+| [`Uniform.Matrix.Hosting`](https://www.nuget.org/packages/Uniform.Matrix.Hosting) | Settings and logging for .NET host applications |
+| [`Uniform.Matrix.Gui.Terminal`](https://www.nuget.org/packages/Uniform.Matrix.Gui.Terminal) | Terminal.Gui settings window, log window and dialogs |
+| [`Uniform.Stun.Protocol`](https://www.nuget.org/packages/Uniform.Stun.Protocol) | STUN and TURN messages, channel data and time-limited TURN credentials |
+| [`Uniform.Stun`](https://www.nuget.org/packages/Uniform.Stun) | STUN and TURN clients |
+| [`Uniform.Turn`](https://www.nuget.org/packages/Uniform.Turn) | STUN and TURN server: relaying over UDP, TCP and TLS, credentials, quotas, peer filtering |
+| [`Uniform.Stun.Hosting`](https://www.nuget.org/packages/Uniform.Stun.Hosting) | The TURN server in a .NET host, with settings |
+| [`Uniform.MatrixRtc.Protocol`](https://www.nuget.org/packages/Uniform.MatrixRtc.Protocol) | SFU signalling and access tokens, MatrixRTC room names and identities, the authorization service's messages |
+| [`Uniform.MatrixRtc`](https://www.nuget.org/packages/Uniform.MatrixRtc) | SFU client with end-to-end encrypted frames, and clients of the SFU's room service and of MatrixRTC authorization services |
+| [`Uniform.MatrixRtc.Authorization`](https://www.nuget.org/packages/Uniform.MatrixRtc.Authorization) | MatrixRTC authorization service like lk-jwt-service: OpenID verification over federation, SFU tokens |
+| [`Uniform.MatrixRtc.Hosting`](https://www.nuget.org/packages/Uniform.MatrixRtc.Hosting) | The authorization service in ASP.NET, with settings and lk-jwt-service's endpoints |
+| [`Uniform`](https://www.nuget.org/packages/Uniform) | One reference for the server packages: the homeserver engine and hosting, and the TURN server |
 
 ## Building
 
-Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+With the [.NET 10 SDK](https://dotnet.microsoft.com/download):
 
 ```bash
 dotnet build Uniform.Chat.slnx
@@ -104,8 +101,12 @@ dotnet run --project src/Uniform.Chat.Server
 dotnet run --project src/Uniform.Chat.Terminal -- --Matrix:UserId=@alice:localhost --Matrix:Homeserver=http://localhost:8008
 ```
 
-See [Building](docs/Uniform.Chat/building.md), [Testing](docs/Uniform.Chat/testing.md) and [Documentation](docs/Uniform.Chat/documentation.md) for the build, the tests and the documentation sites.
+[Building](docs/Uniform.Chat/building.md), [Testing](docs/Uniform.Chat/testing.md) and [Documentation](docs/Uniform.Chat/documentation.md) tell more.
 
 ## License
 
-[MIT](LICENSE), except `Uniform.Matrix.Protocol.Crypto`, which is `MIT AND Apache-2.0`: its Olm and Megolm code is ported from vodozemac and stays under the [Apache License 2.0](LICENSES/Apache-2.0.txt); see [third-party notices](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE), with code ported from others under their own licences; see [third-party notices](THIRD-PARTY-NOTICES.md):
+
+- `Uniform.Matrix.Protocol.Crypto`: Olm and Megolm, from vodozemac, under the [Apache License 2.0](LICENSES/Apache-2.0.txt).
+- `Uniform.Matrix.Video`: the VP8 decoder, from the reference decoder of RFC 6386, under the [BSD 3-clause licence](LICENSES/VP8-reference-decoder.txt).
+- `Uniform.MatrixRtc.Protocol`: the signalling messages, generated from LiveKit's protocol, under the [Apache License 2.0](LICENSES/Apache-2.0.txt).

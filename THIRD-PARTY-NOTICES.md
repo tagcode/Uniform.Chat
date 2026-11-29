@@ -24,7 +24,7 @@ The VP8 decoder in `Uniform.Matrix.Video` is a C# port of the reference decoder 
 
 Licensed under the BSD 3-clause licence, with Google's additional grant of patent rights; see [LICENSES/VP8-reference-decoder.txt](LICENSES/VP8-reference-decoder.txt).
 
-Ported files: `Vp8Decoder.cs` and its partial files, `BoolDecoder.cs`, `Vp8Transform.cs`, `Vp8Modes.cs` and `Vp8Tables.cs`.
+Ported files: `Vp8Decoder.cs` and its partial files, `BoolDecoder.cs`, `Vp8Transform.cs`, `Vp8Modes.cs` and `Vp8Tables.cs`; `BoolEncoder.cs` follows the boolean encoder of the RFC's section 7.3. The VP8 encoder, `Vp8Encoder.cs`, uses the ported tables and inverse transforms, so the package as a whole is under this licence too, besides MIT.
 
 Changes: the code was translated from C to C#, with arrays and indices in place of pointers. Where the reference decoder and libvpx differ, it follows libvpx, whose output the test vectors record: the skip flag without coefficient skipping, loop filter deltas that are not updated, and quantizers recomputed every frame. All 17 test vectors decode bit for bit.
 
@@ -34,7 +34,7 @@ The signalling messages of `Uniform.MatrixRtc.Protocol` are generated from the p
 
 - Copyright 2023 LiveKit, Inc.
 
-Licensed under the Apache License, Version 2.0; see [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) or <http://www.apache.org/licenses/LICENSE-2.0>.
+Licensed under the Apache License, Version 2.0; see [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) or <http://www.apache.org/licenses/LICENSE-2.0>. The package is `MIT AND Apache-2.0`: the generated code follows these definitions.
 
 ## Bundled in the apps
 

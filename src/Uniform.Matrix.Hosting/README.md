@@ -1,6 +1,6 @@
 # Uniform.Matrix.Hosting
 
-Settings and logging for applications on the .NET generic host: a user settings file between `appsettings.json` and the command line, a catalog of every option with its description, an editor that applies or saves changes, and one log file per session.
+**Uniform.Matrix.Hosting** has settings and logging for applications on the .NET generic host: a user settings file between `appsettings.json` and the command line, a catalog of every option with its description, an editor that applies or saves changes, and one log file per session.
 
 ```bash
 dotnet add package Uniform.Matrix.Hosting
@@ -46,9 +46,7 @@ public sealed record PlayerOptions
 
 For a terminal UI over these, see [Uniform.Matrix.Gui.Terminal](https://www.nuget.org/packages/Uniform.Matrix.Gui.Terminal).
 
+
 ## About
 
-Part of [Uniform.Matrix](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). Version 0.1 is an early pre-release: APIs may still change.
-
-- [How it works](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Hosting/index.md)
-- [Building](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/building.md) and [testing](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/testing.md)
+Part of [Uniform.Chat](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). It is an early pre-release: APIs may still change. More in the [developer guide](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Hosting/index.md).

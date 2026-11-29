@@ -1,6 +1,6 @@
 # Uniform.Matrix.Protocol.Crypto
 
-Matrix [end-to-end encryption](https://spec.matrix.org/latest/client-server-api/#end-to-end-encryption) in pure .NET: Olm and Megolm, device keys, cross-signing, secret storage, server-side key backup with a recovery key, key requests between own devices, and emoji (SAS) verification. No native libraries; the curves come from BouncyCastle.
+**Uniform.Matrix.Protocol.Crypto** is Matrix [end-to-end encryption](https://spec.matrix.org/latest/client-server-api/#end-to-end-encryption) in pure .NET: Olm and Megolm, device keys, cross-signing, secret storage, server-side key backup with a recovery key, key requests between own devices, and emoji (SAS) verification. No native libraries; the curves come from BouncyCastle.
 
 ```bash
 dotnet add package Uniform.Matrix.Protocol.Crypto
@@ -45,9 +45,7 @@ Console.WriteLine(plaintext.Text); // hello
 - The Olm and Megolm code is a C# port of [vodozemac](https://github.com/matrix-org/vodozemac) 0.11.1, and is tested against vodozemac itself. Unlike vodozemac, it has not been audited, and .NET cannot guarantee constant-time code or wipe all secrets from memory.
 - Licensed `MIT AND Apache-2.0`: the vodozemac-derived files stay under the Apache License 2.0, whose text and the notices are included in the package.
 
+
 ## About
 
-Part of [Uniform.Matrix](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). Version 0.1 is an early pre-release: APIs may still change.
-
-- [How it works](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Protocol.Crypto/index.md)
-- [Building](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/building.md) and [testing](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/testing.md)
+Part of [Uniform.Chat](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). It is an early pre-release: APIs may still change. More in the [developer guide](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Protocol.Crypto/index.md).

@@ -10,12 +10,12 @@
   <!-- Package -->
   <PropertyGroup>
     <Version>0.1.0.0</Version>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT AND Apache-2.0</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/tagcode/Uniform.Chat</PackageProjectUrl>
     <RepositoryUrl>https://github.com/tagcode/Uniform.Chat</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>the SFU's signalling messages, access tokens and their grants, and the MatrixRTC authorization service's messages, room names and participant identities, as Element Call and lk-jwt-service use them.</Description>
+    <Description>The SFU's signalling messages, generated from LiveKit's protocol, access tokens and their grants, and the MatrixRTC authorization service's messages, room names and participant identities, as Element Call and lk-jwt-service use them.</Description>
     <PackageTags>matrixrtc;matrix;jwt;webrtc</PackageTags>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -24,6 +24,12 @@
   <!-- Readme shown on nuget.org -->
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- Attribution of LiveKit's protocol definitions, inside the package -->
+  <ItemGroup>
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSES\Apache-2.0.txt" Pack="true" PackagePath="LICENSES\" />
   </ItemGroup>
 
   <!-- The SFU's signalling messages, generated from its protocol's files -->

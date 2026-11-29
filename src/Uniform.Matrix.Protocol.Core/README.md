@@ -1,6 +1,6 @@
 # Uniform.Matrix.Protocol.Core
 
-Types shared by Matrix clients and servers: identifiers, events, request and response records of the Client-Server API, Matrix errors, and canonical JSON for signing.
+**Uniform.Matrix.Protocol.Core** has the types shared by Matrix clients and servers: identifiers, events, request and response records of the Client-Server API, Matrix errors, and canonical JSON for signing.
 
 ```bash
 dotnet add package Uniform.Matrix.Protocol.Core
@@ -46,9 +46,7 @@ string canonical = CanonicalJson.Serialize(new { b = 1, a = "x" }); // {"a":"x",
 
 `CanonicalJson.SigningForm` drops `signatures` and `unsigned` before signing, and `AddSignature` and `GetSignature` read and write the `signatures` object.
 
+
 ## About
 
-Part of [Uniform.Matrix](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). Version 0.1 is an early pre-release: APIs may still change.
-
-- [How it works](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Protocol.Core/index.md)
-- [Building](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/building.md) and [testing](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/testing.md)
+Part of [Uniform.Chat](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). It is an early pre-release: APIs may still change. More in the [developer guide](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Protocol.Core/index.md).

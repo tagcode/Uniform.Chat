@@ -10,12 +10,12 @@
   <!-- Package -->
   <PropertyGroup>
     <Version>0.1.0.0</Version>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT AND BSD-3-Clause</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/tagcode/Uniform.Chat</PackageProjectUrl>
     <RepositoryUrl>https://github.com/tagcode/Uniform.Chat</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Video for Matrix calls and messages in pure C#: a VP8 decoder ported from the reference decoder of RFC 6386, and a WebM reader, with no native libraries.</Description>
+    <Description>Video for Matrix calls and messages in pure C#: a VP8 decoder ported from the reference decoder of RFC 6386, a VP8 encoder, and a WebM reader, with no native libraries.</Description>
     <PackageTags>matrix;video;vp8;webrtc;calls</PackageTags>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -24,6 +24,12 @@
   <!-- Readme shown on nuget.org -->
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- Attribution of the VP8 reference decoder port, inside the package -->
+  <ItemGroup>
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSES\VP8-reference-decoder.txt" Pack="true" PackagePath="LICENSES\" />
   </ItemGroup>
 
   <ItemGroup>

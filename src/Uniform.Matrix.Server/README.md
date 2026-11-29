@@ -1,6 +1,6 @@
 # Uniform.Matrix.Server
 
-A Matrix homeserver engine on ASP.NET Core and SQLite: accounts and devices, rooms, sync, profiles, typing and receipts, the room directory, media with thumbnails, and the end-to-end encryption relay with cross-signing and key backup. Federation with other servers is not there yet.
+**Uniform.Matrix.Server** is a Matrix homeserver engine on ASP.NET Core and SQLite: accounts and devices, rooms, sync, profiles, typing and receipts, the room directory, media with thumbnails, push, previews of links, rate limits, and the end-to-end encryption relay with cross-signing and key backup. Federation is being built and is off by default.
 
 ```bash
 dotnet add package Uniform.Matrix.Server
@@ -31,17 +31,13 @@ await app.RunAsync();
 | `Server:Registration` | `Disabled` | `Disabled`, `Open` or `Token` |
 | `Server:RegistrationTokens` | not set | Comma-separated tokens for `Token` registration |
 | `Storage:DataDirectory` | the app's data directory | Database, signing key, media and logs |
-| `Media:MaxUploadSize` | 50 MiB | Largest upload |
+| `Tls:CertificatePath`, `Tls:KeyPath` | not set | PEM files to serve HTTPS directly, renewed without a restart; plain HTTP otherwise, for a reverse proxy in front |
 
-`AdminService` creates accounts, resets passwords and manages the room directory without an access token, for an operator's own tools.
+The [server guide](https://github.com/tagcode/Uniform.Chat/blob/main/user-docs/Uniform.Chat.Server/articles/settings.md) lists every option.
 
-The server speaks plain HTTP; put a reverse proxy in front of it for HTTPS. The [Uniform.Matrix server](https://github.com/tagcode/Uniform.Chat) is a ready application with a terminal dashboard, built on this package.
+`AdminService` creates accounts, resets passwords and manages the room directory without an access token, for an operator's own tools. [Uniform Chat Server](https://github.com/tagcode/Uniform.Chat) is a ready application on this package, with a terminal dashboard.
 
-More in [the developer guide](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Server/index.md).
 
 ## About
 
-Part of [Uniform.Matrix](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). Version 0.1 is an early pre-release: APIs may still change.
-
-- [How it works](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Server/index.md)
-- [Building](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/building.md) and [testing](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/testing.md)
+Part of [Uniform.Chat](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). It is an early pre-release: APIs may still change. More in the [developer guide](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Server/index.md).

@@ -36,8 +36,8 @@ internal static partial class Repository
         throw new InvalidOperationException("Uniform.Chat.slnx not found above the test binaries.");
     }
 
-    /// <summary>Front matter at the start of a file.</summary>
-    [GeneratedRegex(@"\A---\n(.*?)\n---\n", RegexOptions.Singleline)]
+    /// <summary>Front matter at the start of a file, with LF or CRLF line ends, as git writes them with <c>core.autocrlf</c>.</summary>
+    [GeneratedRegex(@"\A---\r?\n(.*?)\r?\n---\r?\n", RegexOptions.Singleline)]
     private static partial Regex FrontMatterPattern();
 
     /// <summary>A level-one heading line.</summary>

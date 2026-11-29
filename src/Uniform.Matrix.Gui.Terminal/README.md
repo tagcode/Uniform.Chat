@@ -1,6 +1,6 @@
 # Uniform.Matrix.Gui.Terminal
 
-[Terminal.Gui](https://github.com/gui-cs/Terminal.Gui) v2 components for host applications that use [Uniform.Matrix.Hosting](https://www.nuget.org/packages/Uniform.Matrix.Hosting): a settings window, a log window and common dialogs.
+**Uniform.Matrix.Gui.Terminal** has [Terminal.Gui](https://github.com/gui-cs/Terminal.Gui) v2 components for host applications that use [Uniform.Matrix.Hosting](https://www.nuget.org/packages/Uniform.Matrix.Hosting): a settings window, a log window and common dialogs.
 
 ```bash
 dotnet add package Uniform.Matrix.Gui.Terminal
@@ -37,9 +37,7 @@ app.Run(window);
 
 `Dialogs` has one-call dialogs that run on the given `IApplication`: `Ask` (optionally masked, for passwords), `AskAllowEmpty`, `PickOne`, `Confirm`, `Choose`, `Info`, `Error`, `ShowText`, `ShowCopyable` and `PickFile`.
 
+
 ## About
 
-Part of [Uniform.Matrix](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). Version 0.1 is an early pre-release: APIs may still change.
-
-- [How it works](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Gui.Terminal/index.md)
-- [Building](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/building.md) and [testing](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/testing.md)
+Part of [Uniform.Chat](https://github.com/tagcode/Uniform.Chat), a pure .NET implementation of the [Matrix specification](https://spec.matrix.org/latest/). It is an early pre-release: APIs may still change. More in the [developer guide](https://github.com/tagcode/Uniform.Chat/blob/main/docs/Uniform.Chat/Uniform.Matrix.Gui.Terminal/index.md).
