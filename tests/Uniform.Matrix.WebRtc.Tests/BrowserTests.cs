@@ -243,8 +243,19 @@ public class BrowserTests
         int seen = 0;
         peer.DropReceivedVideo = packet => { lock (dropped) return dropped.Count < 10 && Interlocked.Increment(ref seen) % 8 == 0 && dropped.Add(packet.Sequence); };
         Video.Vp8.Vp8Decoder decoder = new();
-        int pictures = 0;
-        peer.VideoReceived += frame => { if (decoder.Decode(frame.Data) is not null) Interlocked.Increment(ref pictures); };
+        int pictures = 0, given = 0, keyframes = 0, undecoded = 0;
+        string? undecodable = null;
+        peer.VideoReceived += frame =>
+        {
+            // Each frame given, and the first that does not decode, with its bytes to reproduce it
+            Interlocked.Increment(ref given);
+            if (frame.IsKeyframe) Interlocked.Increment(ref keyframes);
+            try { if (decoder.Decode(frame.Data) is not null) Interlocked.Increment(ref pictures); }
+            catch (Exception ex)
+            {
+                if (Interlocked.Increment(ref undecoded) == 1) undecodable = $"{(frame.IsKeyframe ? "keyframe" : "frame")} {Volatile.Read(ref given)} of {frame.Data.Length} bytes: {ex.GetType().Name}: {ex.Message} at {ex.StackTrace?.Split('\n').FirstOrDefault()?.Trim()}; base64 {Convert.ToBase64String(frame.Data.AsSpan(0, Math.Min(frame.Data.Length, 16384)))}";
+            }
+        };
         System.Collections.Concurrent.ConcurrentQueue<string> failures = new();
         peer.ReceiveFailed += e => failures.Enqueue($"{e.GetType().Name}: {e.Message} at {e.StackTrace?.Split('\n').FirstOrDefault()?.Trim()}");
 
@@ -304,7 +315,7 @@ public class BrowserTests
         Assert.True(lost >= 10, $"{lost} dropped of {Volatile.Read(ref seen)} video packets, {Volatile.Read(ref pictures)} pictures; {failures.Count} receive failures, first {failures.FirstOrDefault()}; arrived {string.Join(", ", arrived.OrderBy(a => a.Key).Select(a => $"{a.Key} {a.Value}"))}; our candidates {string.Join(" ", candidates)}; Chromium: {stats.ToJsonString()}");
         Assert.True(peer.VideoPacketsNacked >= lost / 2, $"{peer.VideoPacketsNacked} asked for {lost} dropped; Chromium: {stats.ToJsonString()}");
         Assert.True(stats["resent"]!.GetValue<int>() > 0, stats.ToJsonString());
-        Assert.True(pictures > stats["frames"]!.GetValue<int>() / 2, $"{pictures} pictures; Chromium: {stats.ToJsonString()}");
+        Assert.True(pictures > stats["frames"]!.GetValue<int>() / 2, $"{pictures} pictures of {Volatile.Read(ref given)} frames given, {Volatile.Read(ref keyframes)} keyframes; {Volatile.Read(ref undecoded)} not decoded, first {undecodable}; {failures.Count} receive failures, first {failures.FirstOrDefault()}; arrived {string.Join(", ", arrived.OrderBy(a => a.Key).Select(a => $"{a.Key} {a.Value}"))}; Chromium: {stats.ToJsonString()}");
         // Done
         Assert.True(stats["pli"]!.GetValue<int>() <= 2, stats.ToJsonString());
     }

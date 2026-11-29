@@ -70,7 +70,7 @@ A call's caller offers video with [`CreateOffer(video: true)`](xref:Uniform.Matr
 - **Sender reports:** each second, a sender report of the video and one of the audio sent pair the wall-clock time with each stream's RTP time, so the peer can line picture and sound up, and carry the counts sent.
 - **Orientation:** the 3GPP video orientation header extension, `urn:3gpp:video-orientation`, is offered and answered; a sent frame's rotation goes on its last packet, and a received frame's comes with it in [`Vp8EncodedFrame.Rotation`](xref:Uniform.Matrix.WebRtc.Rtp.Vp8EncodedFrame.Rotation). LiveKit does not answer it, so over LiveKit the rotation does not travel; [`SendsOrientation`](xref:Uniform.Matrix.WebRtc.IMediaConnection.SendsOrientation) tells, and the sender turns its pictures upright itself, with [`VideoFrame.Rotated`](xref:Uniform.Matrix.Video.VideoFrame.Rotated*).
 
-Not supported: IPv6 and TCP candidates, mDNS host names (browsers' hidden host candidates; the peer-reflexive path covers them), renegotiation other than ICE restarts, lining up received video with audio, RTX retransmission streams, and transport-wide congestion control.
+Not supported: IPv6 relayed candidates (IPv6 host candidates are gathered and preferred, as RFC 8421 recommends), TCP candidates, mDNS host names (browsers' hidden host candidates; the peer-reflexive path covers them), renegotiation other than ICE restarts, lining up received video with audio, RTX retransmission streams, and transport-wide congestion control.
 
 ## Tests
 
