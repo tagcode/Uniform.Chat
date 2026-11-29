@@ -1,0 +1,18 @@
+- name: Installing
+  uid: Uniform.Chat.Desktop.Install.Article
+- name: Getting started
+  uid: Uniform.Chat.Desktop.GettingStarted.Article
+- name: Rooms
+  uid: Uniform.Chat.Desktop.Rooms.Article
+- name: Messages and files
+  uid: Uniform.Chat.Desktop.Messages.Article
+- name: Voice and video calls
+  uid: Uniform.Chat.Desktop.Calls.Article
+- name: Security
+  uid: Uniform.Chat.Desktop.Security.Article
+- name: Notifications
+  uid: Uniform.Chat.Desktop.Notifications.Article
+- name: Settings
+  uid: Uniform.Chat.Desktop.Settings.Article
+- name: Server administration
+  uid: Uniform.Chat.Desktop.Administration.Article

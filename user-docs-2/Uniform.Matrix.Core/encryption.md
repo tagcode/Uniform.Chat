@@ -1,0 +1,5 @@
+**Messages** in encrypted rooms are encrypted on your device, and only the devices of the room's members can read them; the server sees only ciphertext. New private rooms and direct chats are encrypted from the start, and a room's encryption cannot be turned off.
+
+The **recovery key** lets a new sign-in prove it is you and read messages from before it. Setting up recovery creates cross-signing keys, which vouch for your devices; a backup of message keys on the server, encrypted so the server cannot read it; and the recovery key itself, shown once, to keep somewhere safe. Recovery set up in another app, such as Element, works with that app's recovery key or passphrase.
+
+**Verification** compares seven emoji on two devices, to prove that no one is in between. They must show the same emoji in the same order; if not, cancel, and nothing is trusted. A verified device receives the cross-signing and backup keys, so it needs no recovery key. Verifying other people shows that their devices are really theirs.
