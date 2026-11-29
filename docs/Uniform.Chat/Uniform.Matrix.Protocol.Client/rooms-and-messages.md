@@ -26,4 +26,4 @@ await client.SendReactionAsync(roomId, eventId, "👍");
 await client.SendHtmlAsync(roomId, "hi Bob", "hi <b>Bob</b>", new Mentions { UserIds = ["@bob:matrix.org"] });
 ```
 
-Sends get a fresh transaction ID each time. To retry a send safely after a network error, pass the same `transactionId` again; the server then returns the original event instead of sending a duplicate.
+**Each send** gets a fresh transaction ID. Passing the same `transactionId` again retries a send safely after a network error: the server returns the original event instead of a duplicate.

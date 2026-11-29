@@ -4,7 +4,7 @@ title: Uniform.MatrixRtc.Authorization
 ---
 # Uniform.MatrixRtc.Authorization
 
-A MatrixRTC authorization service that behaves like [lk-jwt-service](https://github.com/element-hq/lk-jwt-service). Element Call, Element X and other MatrixRTC clients ask it for SFU tokens.
+**A MatrixRTC authorization service** that behaves like [lk-jwt-service](https://github.com/element-hq/lk-jwt-service). Element Call, Element X and other MatrixRTC clients ask it for SFU tokens.
 
 [`MatrixRtcAuthorizer`](xref:Uniform.MatrixRtc.Authorization.MatrixRtcAuthorizer) handles both requests:
 
@@ -18,7 +18,7 @@ A MatrixRTC authorization service that behaves like [lk-jwt-service](https://git
 
 ## Delayed leaves
 
-A full-access member may hand its delayed leave event ([MSC4140](https://github.com/matrix-org/matrix-spec-proposals/pull/4140)) to the service, with `delay_id` and `delay_timeout` in its token request, or at `/delegate_delayed_leave`. Element Call looks for that endpoint first, and hands its leave over when the endpoint answers anything but 404. Its device then restarts the leave only every 5 minutes instead of every 4 seconds.
+**A full-access member** may hand its delayed leave event ([MSC4140](https://github.com/matrix-org/matrix-spec-proposals/pull/4140)) to the service, with `delay_id` and `delay_timeout` in its token request, or at `/delegate_delayed_leave`. Element Call looks for that endpoint first, and hands its leave over when the endpoint answers anything but 404. Its device then restarts the leave only every 5 minutes instead of every 4 seconds.
 
 [`DelayedLeaveKeeper`](xref:Uniform.MatrixRtc.Authorization.DelayedLeaveKeeper) keeps each handed-over leave:
 

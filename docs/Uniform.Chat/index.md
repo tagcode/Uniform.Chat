@@ -4,4 +4,4 @@ uid: Uniform.Matrix.Article
 ---
 # Uniform.Matrix
 
-<b>Uniform Chat</b> is a collection of applications for the [Matrix](https://spec.matrix.org/latest/) chat protocol, and the <b>Uniform.Matrix</b> .NET 10 class libraries they are built on: the `Uniform.Chat.*` projects are the apps and the server program, the `Uniform.Matrix.*` projects the libraries, named after the protocol they implement.
+**Uniform Chat** is the name of the applications, the `Uniform.Chat.*` projects. The class libraries they are built on are named after the protocol they implement: `Uniform.Matrix.*` for Matrix, `Uniform.MatrixRtc.*` for MatrixRTC calls, and `Uniform.Stun.*` and `Uniform.Turn` for STUN and TURN, which know nothing of Matrix.

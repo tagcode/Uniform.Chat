@@ -4,7 +4,7 @@ uid: Uniform.Matrix.Client.Article
 ---
 # Uniform.Matrix.Client
 
-The headless client. `builder.AddMatrixClient()` registers the Matrix and storage options, session logging under the data directory, storage, encryption, sync and the outbox; the application adds its own [`ICredentialPrompt`](xref:Uniform.Matrix.Client.Services.ICredentialPrompt) for the first login. The data directory defaults to `~/.local/share/<app>` by the host's application name.
+**`builder.AddMatrixClient()`** registers the headless client: the Matrix and storage options, session logging under the data directory, storage, encryption, sync and the outbox. The app adds its own [`ICredentialPrompt`](xref:Uniform.Matrix.Client.Services.ICredentialPrompt) for the first login. The data directory is `~/.local/share/<app>`, by the host's application name, unless set.
 
 ```text
 MatrixWorker (hosted service)
@@ -16,10 +16,20 @@ MatrixWorker (hosted service)
 a frontend reads SyncChanges and queues messages via OutboxSender
 ```
 
-[`OutboxSender`](xref:Uniform.Matrix.Client.Services.OutboxSender) sends queued events in order, each with the transaction ID fixed when it was queued. [`EnqueueFileAsync`](xref:Uniform.Matrix.Client.Services.OutboxSender.EnqueueFileAsync*) copies a file into the account's `outbox` folder, so it can be queued without network; the sender uploads it, encrypted where the room is, records the content that refers to the upload, deletes the copy, and then sends the message. [`CancelAsync`](xref:Uniform.Matrix.Client.Services.OutboxSender.CancelAsync*) and [`EditAsync`](xref:Uniform.Matrix.Client.Services.OutboxSender.EditAsync*) change a message only while it is unsent; they wait for a send under way, and the sender reads each message again just before sending it, so a cancelled message is never sent and an edited one goes as edited.
+| Service | Does |
+|---|---|
+| [`ClientSession`](xref:Uniform.Matrix.Client.Services.ClientSession) | Owns the `MatrixClient`: resumes the stored session or logs in, and stores new sessions |
+| [`SyncProcessor`](xref:Uniform.Matrix.Client.Services.SyncProcessor) | Applies each sync to the database and the [room state](xref:Uniform.Matrix.Client.RoomState.Article), and publishes the changes |
+| [`OutboxSender`](xref:Uniform.Matrix.Client.Services.OutboxSender) | Sends queued messages and files in order; see [Outbox](xref:Uniform.Matrix.Client.Outbox.Article) |
+| [`MediaCache`](xref:Uniform.Matrix.Client.Services.MediaCache) | Downloads media and thumbnails once, and serves them from the account's media folder |
+| [`CryptoService`](xref:Uniform.Matrix.Client.Services.CryptoService) | Owns the `OlmMachine`: decrypts syncs, encrypts outgoing events, backs up new room keys after each sync |
+| [`NetworkMonitor`](xref:Uniform.Matrix.Client.Services.NetworkMonitor) | Tells when the device's network changed, so sync and calls move to it at once instead of waiting for timeouts |
+| [`AccountRegistration`](xref:Uniform.Matrix.Client.Services.AccountRegistration) | Creates an account before the first sign-in: finds the server, learns what registering needs there, and registers without logging in |
 
-The client stores encryption state in its SQLite database ([`EfCryptoStore`](xref:Uniform.Matrix.Client.Storage.EfCryptoStore)), with the 32-byte pickle key in `crypto.key` (mode 0600). [`SyncProcessor`](xref:Uniform.Matrix.Client.Services.SyncProcessor) decrypts each sync before storing it and re-decrypts stored events when late keys arrive; [`OutboxSender`](xref:Uniform.Matrix.Client.Services.OutboxSender) encrypts for encrypted rooms after loading the full member list, and fails a message rather than sending it in the clear when encryption is unavailable. Files for encrypted rooms are encrypted and uploaded, then sent through the outbox; [`MediaCache`](xref:Uniform.Matrix.Client.Services.MediaCache) decrypts them after the hash check, and the server is not asked for thumbnails of ciphertext. [`CryptoService`](xref:Uniform.Matrix.Client.Services.CryptoService) backs up new room keys after each sync, and `MainWindow.Security.cs` holds the recovery and verification dialogs.
+## Encryption
+
+**[`EfCryptoStore`](xref:Uniform.Matrix.Client.Storage.EfCryptoStore)** keeps the encryption state in the account's SQLite database, with the 32-byte pickle key in `crypto.key`, mode 0600. [`SyncProcessor`](xref:Uniform.Matrix.Client.Services.SyncProcessor) decrypts each sync before storing it, and decrypts stored events again when late keys arrive. [`OutboxSender`](xref:Uniform.Matrix.Client.Services.OutboxSender) encrypts for encrypted rooms after loading the full member list, and fails a message rather than send it in the clear when encryption is unavailable. Files for encrypted rooms are encrypted before upload; [`MediaCache`](xref:Uniform.Matrix.Client.Services.MediaCache) decrypts them after the hash check, and asks the server for no thumbnails of ciphertext.
 
 ## Not yet covered
 
-- Registration, refresh tokens, push rules, spaces and threads.
+Refresh tokens, push rules, spaces and threads.

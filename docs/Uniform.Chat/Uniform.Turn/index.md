@@ -4,7 +4,7 @@ title: Uniform.Turn
 ---
 # Uniform.Turn
 
-A STUN and TURN server: [`TurnServer`](xref:Uniform.Turn.TurnServer) answers Binding requests and relays UDP for authenticated clients that reach it over UDP, TCP or TLS, following [RFC 8656](https://www.rfc-editor.org/rfc/rfc8656). [Uniform.Stun.Hosting](xref:Uniform.Stun.Hosting.Article) runs it in a .NET host.
+**A STUN and TURN server**: [`TurnServer`](xref:Uniform.Turn.TurnServer) answers Binding requests and relays UDP for authenticated clients that reach it over UDP, TCP or TLS, following [RFC 8656](https://www.rfc-editor.org/rfc/rfc8656). [Uniform.Stun.Hosting](xref:Uniform.Stun.Hosting.Article) runs it in a .NET host.
 
 ## Requests
 
@@ -21,7 +21,7 @@ Data from peers goes to the client on the peer's channel when bound, else in a D
 
 ## Credentials
 
-Requests other than Binding need [long-term credentials](https://www.rfc-editor.org/rfc/rfc8489#section-9.2). An [`ITurnAuthenticator`](xref:Uniform.Turn.ITurnAuthenticator) gives the keys a user may have: [`SharedSecretAuthenticator`](xref:Uniform.Turn.SharedSecretAuthenticator) for time-limited credentials of shared secrets, [`StaticUserAuthenticator`](xref:Uniform.Turn.StaticUserAuthenticator) for fixed users, and [`CombinedAuthenticator`](xref:Uniform.Turn.CombinedAuthenticator) for several. A request is accepted when its MESSAGE-INTEGRITY matches any key.
+**Requests** other than Binding need [long-term credentials](https://www.rfc-editor.org/rfc/rfc8489#section-9.2). An [`ITurnAuthenticator`](xref:Uniform.Turn.ITurnAuthenticator) gives the keys a user may have: [`SharedSecretAuthenticator`](xref:Uniform.Turn.SharedSecretAuthenticator) for time-limited credentials of shared secrets, [`StaticUserAuthenticator`](xref:Uniform.Turn.StaticUserAuthenticator) for fixed users, and [`CombinedAuthenticator`](xref:Uniform.Turn.CombinedAuthenticator) for several. A request is accepted when its MESSAGE-INTEGRITY matches any key.
 
 Nonces are stateless: the time they were made and an HMAC of it with the client's address, under a key made at each start. They are stale after [`NonceLifetime`](xref:Uniform.Turn.TurnServerOptions.NonceLifetime), and a restart makes all stale, which clients answer by retrying with the new nonce.
 
@@ -29,11 +29,11 @@ Nonces are stateless: the time they were made and an HMAC of it with the client'
 
 - [`DeniedPeers`](xref:Uniform.Turn.TurnServerOptions.DeniedPeers), by default [`IpRange.NonPublic`](xref:Uniform.Turn.IpRange.NonPublic), are refused with 403, so the server cannot be used to reach its own network; [`AllowedPeers`](xref:Uniform.Turn.TurnServerOptions.AllowedPeers) make exceptions. The server's own relayed addresses are always allowed.
 - Quotas per user name and in total (486 and 508), and lifetimes; a sweep every five seconds removes what has expired.
-- Requests with comprehension-required attributes it does not know get 420, e.g. EVEN-PORT and RESERVATION-TOKEN, which it does not implement.
+- Requests with comprehension-required attributes it does not know get 420, such as EVEN-PORT and RESERVATION-TOKEN.
 
 ## Several networks
 
-UDP replies must leave from the address their request came to, or the client drops them. A socket on 0.0.0.0 leaves the choice to routing, which on a computer with several networks may pick another, e.g. the default route of a wired network while forwarded traffic arrives over WiFi. With [`ListenAddress`](xref:Uniform.Turn.TurnServerOptions.ListenAddress) 0.0.0.0, the server therefore binds a UDP socket on each IPv4 address of the interfaces that are up at start, and each relay socket on the address its client reached. TCP connections keep their addresses, so TCP listens on 0.0.0.0. The server checks its addresses every [`AddressCheckInterval`](xref:Uniform.Turn.TurnServerOptions.AddressCheckInterval) and when [`NetworkChange.NetworkAddressChanged`](xref:System.Net.NetworkInformation.NetworkChange.NetworkAddressChanged) fires: it binds UDP on addresses that appeared, closes it on those that went, and ends the allocations on them, whose clients allocate again.
+**UDP replies** must leave from the address their request came to, or the client drops them. A socket on 0.0.0.0 leaves the choice to routing, which on a computer with several networks may pick another, e.g. the default route of a wired network while forwarded traffic arrives over WiFi. With [`ListenAddress`](xref:Uniform.Turn.TurnServerOptions.ListenAddress) 0.0.0.0, the server therefore binds a UDP socket on each IPv4 address of the interfaces that are up at start, and each relay socket on the address its client reached. TCP connections keep their addresses, so TCP listens on 0.0.0.0. The server checks its addresses every [`AddressCheckInterval`](xref:Uniform.Turn.TurnServerOptions.AddressCheckInterval) and when [`NetworkChange.NetworkAddressChanged`](xref:System.Net.NetworkInformation.NetworkChange.NetworkAddressChanged) fires: it binds UDP on addresses that appeared, closes it on those that went, and ends the allocations on them, whose clients allocate again.
 
 ## Changing public address
 
@@ -41,7 +41,7 @@ UDP replies must leave from the address their request came to, or the client dro
 
 ## Relaying inside the server
 
-Data from one allocation to another relayed address of the same server goes from one to the other in memory, without leaving the server. Two clients behind the same router as the server, e.g. at home, then need no NAT hairpinning, which many routers lack.
+**Data** from one allocation to another relayed address of the same server goes from one to the other in memory, without leaving the server. Two clients behind the same router as the server, e.g. at home, then need no NAT hairpinning, which many routers lack.
 
 ## Not implemented
 

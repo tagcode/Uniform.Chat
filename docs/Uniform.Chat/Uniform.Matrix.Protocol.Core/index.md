@@ -4,7 +4,7 @@ uid: Uniform.Matrix.Protocol.Core.Article
 ---
 # Uniform.Matrix.Protocol.Core
 
-The types both sides of the protocol use: identifiers, events, the request and response records of the APIs, canonical JSON and error codes.
+**Types** both sides of the protocol use: identifiers, events, the request and response records of the APIs, canonical JSON and error codes.
 
 Models are records with `init` properties.
 
@@ -17,7 +17,7 @@ JSON names are mapped to snake_case by [MatrixJson.Options](xref:Uniform.Matrix.
 
 ## Links to rooms and users
 
-[MatrixLink](xref:Uniform.Matrix.Protocol.Core.MatrixLink) parses [matrix.to](https://spec.matrix.org/latest/appendices/#matrixto-navigation) links, [`matrix:` URIs](https://spec.matrix.org/latest/appendices/#matrix-uri-scheme) and bare identifiers into the target, an optional event and the `via` servers to join through. [FindAll](xref:Uniform.Matrix.Protocol.Core.MatrixLink.FindAll*) finds the links in a message body or its HTML, for example to offer joining a linked room.
+**[MatrixLink](xref:Uniform.Matrix.Protocol.Core.MatrixLink)** parses [matrix.to](https://spec.matrix.org/latest/appendices/#matrixto-navigation) links, [`matrix:` URIs](https://spec.matrix.org/latest/appendices/#matrix-uri-scheme) and bare identifiers into the target, an optional event and the `via` servers to join through. [FindAll](xref:Uniform.Matrix.Protocol.Core.MatrixLink.FindAll*) finds the links in a message body or its HTML, for example to offer joining a linked room.
 
 ```csharp
 if (MatrixLink.TryParse("https://matrix.to/#/!abc:example.org?via=example.org", out MatrixLink? link))

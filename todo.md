@@ -29,10 +29,6 @@
 - Create Uniform.UserManagement.Gui.Terminal
 - Have Matrix server include Uniform.UserManagement.Gui.Terminal
 
-# Documentations
-- Clean up package README.md:s.
-- Rewrite and reorganize documents.
-
 # Android/Flutter
 - Prototype flutter GUI with Avalonia. Avalonia Flutter support isn't ready yet, perhaps in 2027.
 

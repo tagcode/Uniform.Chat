@@ -4,7 +4,7 @@ uid: Uniform.Matrix.Client.TrackRooms.Article
 ---
 # Track rooms
 
-Room state is in the [`Uniform.Matrix.Client`](xref:Uniform.Matrix.Client.Article) library (`using Uniform.Matrix.Client.State;`), which builds on the protocol client:
+**[`RoomStore`](xref:Uniform.Matrix.Client.State.RoomStore)**, in `Uniform.Matrix.Client.State`, also works on a protocol client's sync loop alone, without the client's services:
 
 ```csharp
 RoomStore store = new(client.UserId!);
@@ -28,4 +28,4 @@ await foreach (SyncResponse sync in client.SyncLoopAsync(since: store.NextBatch,
 }
 ```
 
-Scroll back with `await store.BackfillAsync(client, room)`, which prepends older events to `room.Timeline` until `room.HasMoreHistory` is false.
+`await store.BackfillAsync(client, room)` scrolls back: it prepends older events to `room.Timeline` until `room.HasMoreHistory` is false.

@@ -4,7 +4,7 @@ title: Uniform.MatrixRtc
 ---
 # Uniform.MatrixRtc
 
-An SFU client in C#, for MatrixRTC calls, and clients of the SFU's HTTP services.
+**An SFU client** in C#, for MatrixRTC calls, and clients of the SFU's HTTP services.
 
 ## Joining a room
 
@@ -15,7 +15,7 @@ An SFU client in C#, for MatrixRTC calls, and clients of the SFU's HTTP services
 
 ## HTTP services
 
-Over an [`HttpClient`](xref:System.Net.Http.HttpClient) the caller gives:
+**Over an [`HttpClient`](xref:System.Net.Http.HttpClient)** the caller gives:
 
 - [`MatrixRtcAuthorizationClient`](xref:Uniform.MatrixRtc.MatrixRtcAuthorizationClient) sends a Matrix OpenID token to the authorization service named by a homeserver's `rtc_foci`. It gets back the SFU's URL and an access token for the call.
 - [`SfuRoomService`](xref:Uniform.MatrixRtc.SfuRoomService) calls the SFU's room service over Twirp with JSON. Each call carries a one-minute token signed with the API secret. [`CreateRoomAsync`](xref:Uniform.MatrixRtc.SfuRoomService.CreateRoomAsync*) creates a call's room, and keeps a room that already exists.
@@ -24,4 +24,4 @@ The messages are in [Uniform.MatrixRtc.Protocol](xref:Uniform.MatrixRtc.Protocol
 
 ## Tests
 
-Uniform.MatrixRtc.Tests checks the frame encryption against frames made with Python's `cryptography` in LiveKit's layout. With `LIVEKIT_SERVER` naming LiveKit's server program, it also starts one on loopback. One participant publishes encrypted audio and VP8 video, and another must receive and decrypt them.
+**`Uniform.MatrixRtc.Tests`** checks the frame encryption against frames made with Python's `cryptography` in LiveKit's layout. With `LIVEKIT_SERVER` naming LiveKit's server program, it also starts one on loopback. One participant publishes encrypted audio and VP8 video, and another must receive and decrypt them.

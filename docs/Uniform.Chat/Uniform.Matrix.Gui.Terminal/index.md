@@ -4,7 +4,7 @@ uid: Uniform.Matrix.Gui.Terminal.Article
 ---
 # Uniform.Matrix.Gui.Terminal
 
-Terminal.Gui components without Matrix types, for every terminal application:
+**Terminal.Gui** components without Matrix types, for every terminal app:
 
 - [`SettingsWindow`](xref:Uniform.Matrix.Gui.Terminal.SettingsWindow) lists a [`SettingsEditor`](xref:Uniform.Matrix.Hosting.SettingsEditor)'s options with value, source and description, and edits, resets, applies, saves, loads and exports them.
 - [`LogWindow`](xref:Uniform.Matrix.Gui.Terminal.LogWindow) lists session logs, filters entries by level and text, colors them by level, shows whole entries and follows the current file.

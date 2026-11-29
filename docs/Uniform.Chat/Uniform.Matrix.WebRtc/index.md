@@ -4,11 +4,11 @@ title: Uniform.Matrix.WebRtc
 ---
 # Uniform.Matrix.WebRtc
 
-The subset of WebRTC that a 1:1 call needs, in C#: one Opus audio stream each way, and VP8 video each way, interoperating with browsers, Element and LiveKit's SFU. Only DTLS uses a library, BouncyCastle; the rest is written here against the RFCs and their test vectors. Nothing here knows about Matrix; [Uniform.Matrix.Calls](xref:Uniform.Matrix.Calls.Article) builds calls on it.
+**The subset of WebRTC** that a 1:1 call needs, in C#: one Opus audio stream each way, and VP8 video each way, interoperating with browsers, Element and LiveKit's SFU. Only DTLS uses a library, BouncyCastle; the rest is written here against the RFCs and their test vectors. Nothing here knows about Matrix; [Uniform.Matrix.Calls](xref:Uniform.Matrix.Calls.Article) builds calls on it.
 
 ## Layers
 
-STUN and TURN come from [Uniform.Stun](xref:Uniform.Stun.Article): [`StunClient`](xref:Uniform.Stun.StunClient) transactions and the [`TurnClient`](xref:Uniform.Stun.TurnClient), on the messages of [Uniform.Stun.Protocol](xref:Uniform.Stun.Protocol.Article).
+**STUN and TURN** come from [Uniform.Stun](xref:Uniform.Stun.Article): [`StunClient`](xref:Uniform.Stun.StunClient) transactions and the [`TurnClient`](xref:Uniform.Stun.TurnClient), on the messages of [Uniform.Stun.Protocol](xref:Uniform.Stun.Protocol.Article).
 
 | Folder | What | Specification |
 |---|---|---|
@@ -22,7 +22,7 @@ One UDP socket carries everything. Its datagrams are told apart by their first b
 
 ## A connection
 
-[`AudioPeerConnection`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection) puts the layers together. The caller makes an offer, the callee answers, both trickle their candidates to the other, and both connect. The offerer controls ICE, and the answerer is the DTLS client, as browsers do.
+**[`AudioPeerConnection`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection)** puts the layers together. The caller makes an offer, the callee answers, both trickle their candidates to the other, and both connect. The offerer controls ICE, and the answerer is the DTLS client, as browsers do.
 
 The following shows both sides in one process; in a call, the strings travel in Matrix events:
 
@@ -44,19 +44,19 @@ TURN servers, e.g. those of a homeserver's `/voip/turnServer`, go in [`PeerConne
 
 ## Received video
 
-With [`PeerConnectionOptions.ReceiveVideo`](xref:Uniform.Matrix.WebRtc.PeerConnectionOptions.ReceiveVideo), an answer accepts the VP8 video of the peer's offer as `recvonly`, bundled with the audio; [`ReceivesVideo`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.ReceivesVideo) tells whether it did. The packets are put together into whole frames, given in order in [`VideoReceived`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.VideoReceived), for a decoder such as that of [Uniform.Matrix.Video](xref:Uniform.Matrix.Video.Article).
+**[`PeerConnectionOptions.ReceiveVideo`](xref:Uniform.Matrix.WebRtc.PeerConnectionOptions.ReceiveVideo)** makes an answer accept the VP8 video of the peer's offer as `recvonly`, bundled with the audio; [`ReceivesVideo`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.ReceivesVideo) tells whether it did. The packets are put together into whole frames, given in order in [`VideoReceived`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.VideoReceived), for a decoder such as that of [Uniform.Matrix.Video](xref:Uniform.Matrix.Video.Article).
 
 A frame waits for packets that come out of order. After a packet is lost, only a keyframe is given, and the connection asks the peer for one with an RTCP picture loss indication; [`RequestKeyframeAsync`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.RequestKeyframeAsync*) asks for one too, e.g. when a frame did not decode. Receiver reports go to the peer every second, so it can see the loss and the round trip.
 
 ## Sent video
 
-With [`PeerConnectionOptions.SendVideo`](xref:Uniform.Matrix.WebRtc.PeerConnectionOptions.SendVideo), an answer also sends video when the peer's offer receives it; the section names this side's video SSRC and stream, so browsers make a track of it. [`SendVideoAsync`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.SendVideoAsync*) takes encoded VP8 frames, e.g. from a hardware encoder, and sends each in RTP packets of at most 1100 bytes, timed by a 90 kHz clock from the moment of sending. When the peer asks for a keyframe, with a picture loss indication or a full intra request, [`KeyframeRequested`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.KeyframeRequested) tells the encoder.
+**[`PeerConnectionOptions.SendVideo`](xref:Uniform.Matrix.WebRtc.PeerConnectionOptions.SendVideo)** makes an answer also send video when the peer's offer receives it; the section names this side's video SSRC and stream, so browsers make a track of it. [`SendVideoAsync`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.SendVideoAsync*) takes encoded VP8 frames, e.g. from a hardware encoder, and sends each in RTP packets of at most 1100 bytes, timed by a 90 kHz clock from the moment of sending. When the peer asks for a keyframe, with a picture loss indication or a full intra request, [`KeyframeRequested`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.KeyframeRequested) tells the encoder.
 
 A call's caller offers video with [`CreateOffer(video: true)`](xref:Uniform.Matrix.WebRtc.AudioPeerConnection.CreateOffer*): both ways, and the answer decides which ways it goes.
 
 ## SFUs
 
-An SFU, such as LiveKit, needs a few more things of a connection:
+**An SFU**, such as LiveKit, needs more of a connection:
 
 - **Publishing:** with [`SendOnly`](xref:Uniform.Matrix.WebRtc.PeerConnectionOptions.SendOnly), an offer only sends, and [`AudioTrackId`](xref:Uniform.Matrix.WebRtc.PeerConnectionOptions.AudioTrackId) and [`VideoTrackId`](xref:Uniform.Matrix.WebRtc.PeerConnectionOptions.VideoTrackId) name the tracks in their `msid`, as the SFU was told of them.
 - **Subscribing:** the SFU's offer may carry no audio before anyone publishes, and a data channel section, which is rejected. The transport connects all the same, its credentials at the session level when every section is rejected. Later offers on the same transport add the tracks. Sections an SFU left inactive come after active ones.
@@ -74,9 +74,9 @@ Not supported: IPv6 and TCP candidates, mDNS host names (browsers' hidden host c
 
 ## Tests
 
-Uniform.Matrix.WebRtc.Tests checks each layer:
+**Each layer** has its tests:
 
-- STUN against the vectors of [RFC 5769](https://www.rfc-editor.org/rfc/rfc5769), and SRTP against those of RFC 3711 and libsrtp;
-- TURN against an in-process fake server, and against a real one when `UNIFORM_MATRIX_TURN` (`host:port`) and `UNIFORM_MATRIX_TURN_SECRET` (the shared secret) are set;
+- SRTP against the vectors of RFC 3711 and libsrtp;
 - ICE between two agents directly, with a role conflict, and through two fake TURN servers; DTLS between two sides in memory;
+- SDP, RTP and the VP8 packetizers;
 - a whole call with headless Chromium's WebRTC, driven over the DevTools protocol, when Chromium is installed: each side must decode the other's tone.

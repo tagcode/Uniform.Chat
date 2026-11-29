@@ -4,7 +4,7 @@ uid: Uniform.Chat.Avalonia.ViewModels.Article
 ---
 # View models
 
-[`MainViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.MainViewModel) switches `Page` between [`LoginViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.LoginViewModel), [`ConnectingViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.ConnectingViewModel) and [`ChatViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.ChatViewModel); [`MainView`](xref:Uniform.Chat.Avalonia.Views.MainView) picks the view by data template.
+**[`MainViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.MainViewModel)** switches `Page` between [`LoginViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.LoginViewModel), [`ConnectingViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.ConnectingViewModel) and [`ChatViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.ChatViewModel); [`MainView`](xref:Uniform.Chat.Avalonia.Views.MainView) picks the view by data template.
 
 [`ChatViewModel`](xref:Uniform.Chat.Avalonia.ViewModels.ChatViewModel) follows the engine's events on a background task: it reads [`SyncProcessor.Changes`](xref:Uniform.Matrix.Client.Services.SyncProcessor.Changes) and posts each batch to the UI thread through [`IUiDispatcher`](xref:Uniform.Chat.Avalonia.Services.IUiDispatcher), where room state is read under [`SyncProcessor.Read`](xref:Uniform.Matrix.Client.Services.SyncProcessor.Read*). [`ConnectionStatus.Changed`](xref:Uniform.Matrix.Client.Services.ConnectionStatus.Changed), [`EventsDecrypted`](xref:Uniform.Matrix.Client.Services.SyncProcessor.EventsDecrypted) and [`OutboxSender.RoomChanged`](xref:Uniform.Matrix.Client.Services.OutboxSender.RoomChanged) are posted the same way. Each posted change runs inside a try/catch that logs, as an exception on the UI thread would end the app.
 

@@ -4,6 +4,8 @@ uid: Uniform.Matrix.Protocol.Client.LogIn.Article
 ---
 # Log in
 
+**[HomeserverDiscovery.DiscoverAsync](xref:Uniform.Matrix.Protocol.Client.HomeserverDiscovery.DiscoverAsync*)** follows [server discovery](https://spec.matrix.org/latest/client-server-api/#server-discovery): it reads `https://{server}/.well-known/matrix/client`, and falls back to `https://{server}/` when the file does not exist.
+
 ```csharp
 using Uniform.Matrix.Protocol.Client;
 using Uniform.Matrix.Protocol.Core;
@@ -19,7 +21,7 @@ MatrixClient client = new(http, homeserver);
 await client.LoginWithPasswordAsync(userId.ToString(), password, deviceDisplayName: "My app");
 ```
 
-Save `client.Session` to resume later without the password:
+[Session](xref:Uniform.Matrix.Protocol.Client.MatrixClient.Session) then holds a [MatrixSession](xref:Uniform.Matrix.Protocol.Client.MatrixSession): the homeserver, user ID, device ID and access token. Stored, it resumes the client without the password:
 
 ```csharp
 MatrixClient resumed = new(http, storedSession);

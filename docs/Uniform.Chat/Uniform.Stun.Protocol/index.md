@@ -4,7 +4,7 @@ title: Uniform.Stun.Protocol
 ---
 # Uniform.Stun.Protocol
 
-STUN and TURN messages without sockets, shared by the clients of [Uniform.Stun](xref:Uniform.Stun.Article), the server of [Uniform.Turn](xref:Uniform.Turn.Article), and the homeserver, which hands out TURN credentials.
+**STUN and TURN messages** without sockets, shared by the clients of [Uniform.Stun](xref:Uniform.Stun.Article), the server of [Uniform.Turn](xref:Uniform.Turn.Article), and the homeserver, which hands out TURN credentials.
 
 | Type | What | Specification |
 |---|---|---|

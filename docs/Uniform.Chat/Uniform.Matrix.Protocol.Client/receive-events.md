@@ -4,6 +4,8 @@ uid: Uniform.Matrix.Protocol.Client.ReceiveEvents.Article
 ---
 # Receive events
 
+**[SyncLoopAsync](xref:Uniform.Matrix.Protocol.Client.MatrixClient.SyncLoopAsync*)** long-polls [sync](https://spec.matrix.org/latest/client-server-api/#syncing), passes each `next_batch` as the next `since`, and yields every response. Network errors, 5xx, timeouts and rate limits are retried with exponential backoff between [SyncRetryDelay](xref:Uniform.Matrix.Protocol.Client.MatrixClient.SyncRetryDelay) and [SyncRetryMaxDelay](xref:Uniform.Matrix.Protocol.Client.MatrixClient.SyncRetryMaxDelay); other errors, such as an expired token, end the loop with an exception.
+
 ```csharp
 Filter filter = new() { Room = new RoomFilter { Timeline = new RoomEventFilter { Limit = 50, LazyLoadMembers = true } } };
 string filterId = await client.CreateFilterAsync(filter);
@@ -25,6 +27,6 @@ await foreach (SyncResponse sync in client.SyncLoopAsync(filter: filterId, onRet
 }
 ```
 
-Store the last `NextBatch` together with the session and pass it as `since` to continue where you left off.
+The last `NextBatch`, stored with the session and passed as `since`, continues where the loop left off.
 
-When `room.Timeline.Limited` is true, the server skipped events. Fetch them with [GetMessagesAsync](xref:Uniform.Matrix.Protocol.Client.MatrixClient.GetMessagesAsync*) starting from `room.Timeline.PrevBatch`.
+`room.Timeline.Limited` means the server skipped events; fetch them with [GetMessagesAsync](xref:Uniform.Matrix.Protocol.Client.MatrixClient.GetMessagesAsync*) starting from `room.Timeline.PrevBatch`.

@@ -4,7 +4,7 @@ title: Uniform.MatrixRtc.Protocol
 ---
 # Uniform.MatrixRtc.Protocol
 
-What MatrixRTC calls and their authorization service exchange, with no network code.
+**What MatrixRTC calls** and their authorization service exchange, with no network code. The package is `MIT AND Apache-2.0`, as the signalling messages are generated from LiveKit's Apache-licensed protocol files.
 
 - LiveKit's signalling messages, such as `SignalRequest`, `SignalResponse` and `JoinResponse` in the namespace `LiveKit.Proto`, are generated with Google.Protobuf from LiveKit's own protocol files in `Protos/`, copied unchanged.
 - [`AccessToken`](xref:Uniform.MatrixRtc.Protocol.AccessToken) holds the claims of an SFU access token. [`Sign`](xref:Uniform.MatrixRtc.Protocol.AccessToken.Sign*) makes the HS256 JWT with an API secret, and [`TryRead`](xref:Uniform.MatrixRtc.Protocol.AccessToken.TryRead*) checks one. [`VideoGrant`](xref:Uniform.MatrixRtc.Protocol.VideoGrant) is its `video` claim, the room permissions. Unset permissions are left out, as LiveKit reads some missing ones as allowed.

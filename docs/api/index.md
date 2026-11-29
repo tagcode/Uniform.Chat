@@ -1,6 +1,3 @@
 # API reference
 
-Generated from XML doc comments in the class libraries under `src/`.
-
-- @Matrix.Client: client for the Matrix Client-Server API.
-- @Matrix.Client.Api: request and response models.
+**Generated** from the XML doc comments of the projects under `src/`, one namespace per page; the [project pages](xref:Uniform.Matrix.Home.Article) explain how the types fit together.
