@@ -74,4 +74,4 @@ location ~ ^/(_matrix|livekit/jwt|\.well-known/matrix)/ {
 
 ## Another service
 
-**lk-jwt-service**, or a separate `uniform-matrixrtc-server`, replaces the built-in service: leave `MatrixRtc:Enabled` off, and set `Calls:MatrixRtcServiceUrl` to its address, such as `https://example.org/livekit/jwt`, which the homeserver then announces.
+**lk-jwt-service**, or a separate [`uniform-matrixrtc-server`](xref:Uniform.MatrixRtc.Server.Article), replaces the built-in service: leave `MatrixRtc:Enabled` off, and set `Calls:MatrixRtcServiceUrl` to its address, such as `https://example.org/livekit/jwt`, which the homeserver then announces.

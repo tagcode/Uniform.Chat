@@ -41,7 +41,7 @@ cd uniform-chat-desktop-*-linux-x64
 
 `./install-desktop-entry.sh` adds it to the application menu; run it again after moving the folder, and with `--uninstall` to remove the entry.
 
-Both archives have this guide in `docs/index.html`.
+Both archives have the user guides in `docs/index.html`.
 
 ## From source
 

@@ -1,2 +1,8 @@
-- name: Guide
-  href: articles/
+- name: Introduction
+  uid: Uniform.MatrixRtc.Server.Article
+- name: Running
+  uid: Uniform.MatrixRtc.Server.Running.Article
+- name: Settings
+  uid: Uniform.MatrixRtc.Server.Settings.Article
+- name: Homeservers
+  uid: Uniform.MatrixRtc.Server.Homeservers.Article

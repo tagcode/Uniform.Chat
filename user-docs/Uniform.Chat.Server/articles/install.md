@@ -36,7 +36,7 @@ The package sets up the system service `uniform-chat-server`, run by the system 
 
 ## Release archives
 
-**`uniform-chat-server-<version>-linux-x64.tar.gz`**, or `linux-arm64`, `win-x64.zip` or `win-arm64.zip`, from the [releases](https://github.com/tagcode/Uniform.Chat/releases), unpacks anywhere. The program is `uniform-chat-server`, or `uniform-chat-server.exe`; `docs/index.html` is this guide.
+**`uniform-chat-server-<version>-linux-x64.tar.gz`**, or `linux-arm64`, `win-x64.zip` or `win-arm64.zip`, from the [releases](https://github.com/tagcode/Uniform.Chat/releases), unpacks anywhere. The program is `uniform-chat-server`, or `uniform-chat-server.exe`; `docs/index.html` has the user guides.
 
 ## From source
 

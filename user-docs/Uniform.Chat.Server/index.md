@@ -1,5 +1,5 @@
 ---
-title: Server
+title: Uniform Chat Server
 uid: Uniform.Chat.Server.Article
 ---
 # Uniform Chat Server
@@ -9,4 +9,4 @@ uid: Uniform.Chat.Server.Article
 > [!NOTE]
 > The server is in early development. Keep its registration closed, and don't rely on it for important conversations yet.
 
-Start with [Installing](xref:Uniform.Chat.Server.Install.Article). Apps to chat with: the [app for Windows, Linux and Android](https://github.com/tagcode/Uniform.Chat/blob/main/user-docs/Uniform.Chat.Desktop/index.md) and the [terminal client](https://github.com/tagcode/Uniform.Chat/blob/main/user-docs/Uniform.Chat.Terminal/index.md).
+Start with [Installing](xref:Uniform.Chat.Server.Install.Article). Apps to chat with: the app for [Windows and Linux](xref:Uniform.Chat.Desktop.Article) and [Android](xref:Uniform.Chat.Android.Article), and the [terminal client](xref:Uniform.Chat.Terminal.Article). [Uniform.Stun.Server](xref:Uniform.Stun.Server.Article) and [Uniform.MatrixRtc.Server](xref:Uniform.MatrixRtc.Server.Article) run its call services beside another homeserver, such as Synapse.

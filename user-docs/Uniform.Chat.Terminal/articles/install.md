@@ -27,7 +27,7 @@ sudo apt install uniform-chat-terminal
 
 ## Release archives
 
-**`uniform-chat-terminal-<version>-linux-x64.tar.gz`**, or `linux-arm64`, `win-x64.zip` or `win-arm64.zip`, from the [releases](https://github.com/tagcode/Uniform.Chat/releases), unpacks anywhere. The program is `Uniform.Chat`, or `Uniform.Chat.exe`; `docs/index.html` is this guide.
+**`uniform-chat-terminal-<version>-linux-x64.tar.gz`**, or `linux-arm64`, `win-x64.zip` or `win-arm64.zip`, from the [releases](https://github.com/tagcode/Uniform.Chat/releases), unpacks anywhere. The program is `Uniform.Chat`, or `Uniform.Chat.exe`; `docs/index.html` has the user guides.
 
 ## From source
 

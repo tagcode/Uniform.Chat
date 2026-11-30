@@ -58,4 +58,4 @@ It uses the certificate of `Turn:CertificatePath` and `Turn:KeyPath`, or else of
 
 ## Another TURN server
 
-**coturn**, or `uniform-stun-server`, the standalone TURN server of this project, replaces the built-in one: leave `Turn:Enabled` off, and set `Calls:TurnUris` and `Calls:TurnSharedSecret`. The secret must be the same on both servers: coturn's `static-auth-secret`, or `Turn:SharedSecrets` of `uniform-stun-server`.
+**coturn**, or [`uniform-stun-server`](xref:Uniform.Stun.Server.Article), the standalone TURN server of this project, replaces the built-in one: leave `Turn:Enabled` off, and set `Calls:TurnUris` and `Calls:TurnSharedSecret`. The secret must be the same on both servers: coturn's `static-auth-secret`, or `Turn:SharedSecrets` of `uniform-stun-server`.

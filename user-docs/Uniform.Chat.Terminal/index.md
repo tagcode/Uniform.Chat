@@ -1,5 +1,5 @@
 ---
-title: Terminal Client
+title: Uniform Chat Terminal
 uid: Uniform.Chat.Terminal.Article
 ---
 # Uniform Chat Terminal
@@ -9,4 +9,4 @@ uid: Uniform.Chat.Terminal.Article
 > [!NOTE]
 > The client is in early development.
 
-Start with [Installing](xref:Uniform.Chat.Terminal.Install.Article). There is also a graphical app for [Windows, Linux and Android](https://github.com/tagcode/Uniform.Chat/blob/main/user-docs/Uniform.Chat.Desktop/index.md), and a [server](https://github.com/tagcode/Uniform.Chat/blob/main/user-docs/Uniform.Chat.Server/index.md) for a homeserver of your own.
+Start with [Installing](xref:Uniform.Chat.Terminal.Install.Article). There is also a graphical app for [Windows, Linux](xref:Uniform.Chat.Desktop.Article) and [Android](xref:Uniform.Chat.Android.Article), and a [server](xref:Uniform.Chat.Server.Article) for a homeserver of your own.

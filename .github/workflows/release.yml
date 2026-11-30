@@ -79,34 +79,26 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
-      # HTML for reading offline, one guide per app; the statictoc theme needs no web server
+      # HTML for reading offline, one site with a guide per app; the statictoc theme needs no web server
       - run: dotnet tool restore
       # Warnings fail the build, so broken links and missing uids are found here
       - name: Build guides
-        run: |
-          for guide in desktop:Uniform.Chat.Desktop terminal:Uniform.Chat.Terminal server:Uniform.Chat.Server stun:Uniform.Stun.Server matrixrtc:Uniform.MatrixRtc.Server; do
-            IFS=: read -r kind folder <<< "$guide"
-            dotnet docfx "user-docs/$folder/docfx.json" --warningsAsErrors
-            mkdir -p guides && cp -r "user-docs/$folder/_site" "guides/$kind"
-          done
-          dotnet docfx user-docs/Uniform.Chat.Android/docfx.json --warningsAsErrors
+        run: dotnet docfx user-docs/docfx.json --warningsAsErrors
       # The developer site with the API reference, checked the same way; not part of the release archives
       - name: Check developer site
         run: dotnet docfx docs/docfx.json --warningsAsErrors
       - uses: actions/upload-artifact@v5
         with:
           name: guides
-          path: guides
+          path: user-docs/_site
           if-no-files-found: error
           retention-days: 1
-      # All the sites as GitHub Pages serves them: the developer site in docs/, each user guide in user-docs/<its folder>/
+      # Both sites as GitHub Pages serves them: the developer site in docs/, the user guides in user-docs/
       - name: Collect sites
         run: |
-          mkdir -p sites/user-docs
+          mkdir -p sites
           cp -r docs/_site sites/docs
-          for folder in Uniform.Chat.Desktop Uniform.Chat.Terminal Uniform.Chat.Server Uniform.Stun.Server Uniform.MatrixRtc.Server Uniform.Chat.Android; do
-            cp -r "user-docs/$folder/_site" "sites/user-docs/$folder"
-          done
+          cp -r user-docs/_site sites/user-docs
       - uses: actions/upload-artifact@v5
         with:
           name: sites
@@ -132,7 +124,7 @@ jobs:
           path: guides
       # Self-contained single-file apps, no ahead-of-time compilation; .tar.gz for Linux, .zip for Windows.
       # desktop is the Avalonia app; its Linux archive has install-desktop-entry.sh for the application menu. stun is uniform-stun-server, matrixrtc is uniform-matrixrtc-server.
-      # Each archive has its own user guide as HTML in docs/, built from its project's folder in user-docs/.
+      # Each archive has the user guides as HTML in docs/.
       - name: Publish and archive
         env:
           VERSION: ${{ needs.version.outputs.version }}
@@ -149,7 +141,7 @@ jobs:
             # Our symbols are embedded; native libraries bring large .pdb files of their own
             rm -f "publish/$name"/*.pdb
             cp -r LICENSE LICENSES THIRD-PARTY-NOTICES.md "publish/$name/"
-            cp -r "guides/$kind" "publish/$name/docs"
+            cp -r guides "publish/$name/docs"
             if [[ "$RID" == win-* ]]; then
               (cd publish && zip -qr "../release/$name.zip" "$name")
             else
@@ -313,7 +305,7 @@ jobs:
         with:
           name: sites
           path: sites
-      # The documentation replaces the previous release's: https://tagcode.github.io/Uniform.Chat/docs/ and /Uniform.Chat/user-docs/<guide>/
+      # The documentation replaces the previous release's: https://tagcode.github.io/Uniform.Chat/docs/ and /Uniform.Chat/user-docs/
       - name: Update documentation
         if: steps.check.outputs.ok == 'true'
         run: |

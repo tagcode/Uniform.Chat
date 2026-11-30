@@ -18,7 +18,7 @@ git push origin v0.1.0
 The workflow builds and tests, then:
 
 1. packs the `Uniform.Matrix.*`, `Uniform.Stun.*`, `Uniform.MatrixRtc.*` and `Uniform.Turn` libraries, and the `Uniform` package that references the server ones, with the tag's version, and pushes them to NuGet.org;
-2. publishes the desktop app, the terminal client, the server, the STUN and TURN server and the MatrixRTC authorization server for `linux-x64`, `linux-arm64`, `win-x64` and `win-arm64`, as self-contained single-file apps, each archived (`.tar.gz` for Linux, `.zip` for Windows) with its user guide;
+2. publishes the desktop app, the terminal client, the server, the STUN and TURN server and the MatrixRTC authorization server for `linux-x64`, `linux-arm64`, `win-x64` and `win-arm64`, as self-contained single-file apps, each archived (`.tar.gz` for Linux, `.zip` for Windows) with the user guides;
 3. builds the signed Android APK `uniform-chat-android-<version>.apk`, and the Debian packages;
 4. creates a GitHub release with the archives, the APK, the packages and `SHA256SUMS.txt`;
 5. for a release but not a prerelease: the apt index, the documentation on GitHub Pages, and the F-Droid repository.
@@ -70,7 +70,7 @@ packaging/linux/build-deb.sh server publish/uniform-chat-server-0.2.0-linux-x64 
 | Address | Content |
 |---|---|
 | `https://tagcode.github.io/Uniform.Chat/docs/` | This developer site, with the API reference |
-| `https://tagcode.github.io/Uniform.Chat/user-docs/<guide>/` | Each user guide, by its folder name in `user-docs/` |
+| `https://tagcode.github.io/Uniform.Chat/user-docs/` | The user guides; each in its folder of `user-docs/`, such as `Uniform.Chat.Server/` |
 | `https://tagcode.github.io/fdroid/repo` | The app's F-Droid repository |
 
 Each release replaces the previous documentation. [fdroidserver](https://f-droid.org/docs/Setup_an_F-Droid_App_Repo/) builds the F-Droid repository from the APK, the store listing and the app's entry in `fdroid/metadata/rip.uniform.chat.yml`, and signs its index. It keeps only the newest version, as the site's space is limited, and leaves out prereleases, which share their release's version code. Users add it by scanning or tapping the link on its page, which carries the key's fingerprint.
