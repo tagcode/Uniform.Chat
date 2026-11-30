@@ -2,9 +2,6 @@
 
 **Uniform.Chat** is a pure .NET implementation of the [Matrix](https://spec.matrix.org/latest/) chat protocol: chat apps for Android, Windows, Linux and the terminal, a homeserver, servers for calls, and the class libraries they are built from, each usable on its own.
 
-> [!NOTE]
-> This is an early pre-release. Expect changes, and don't rely on it for important conversations yet.
-
 ## Desktop and Android app
 
 **`Uniform.Chat.Desktop`** and **`Uniform.Chat.Android`** are one app, built with [Avalonia](https://avaloniaui.net): rooms, messages with replies, reactions and edits, files with image, audio and video players, voice and video calls, notifications, and end-to-end encryption with recovery and emoji verification.

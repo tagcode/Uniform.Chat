@@ -8,7 +8,4 @@ uid: Uniform.Chat.Desktop.Article
 
 ![The app with a room open](images/desktop.png)
 
-> [!NOTE]
-> The app is in early development.
-
 Start with [Installing](xref:Uniform.Chat.Desktop.Install.Article). There is also a [terminal client](xref:Uniform.Chat.Terminal.Article), and a [server](xref:Uniform.Chat.Server.Article) for a homeserver of your own.
